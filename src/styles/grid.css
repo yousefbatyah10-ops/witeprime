@@ -1,0 +1,122 @@
+/* Asymmetric Swiss Grid Layout for WHITE PRIME - RTL Adaptation */
+
+.swiss-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--spacing-md);
+  row-gap: var(--spacing-md);
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+  position: relative;
+}
+
+/* Horizontal guidelines connecting grid intersections */
+.grid-h-border {
+  border-bottom: 1px solid var(--color-border-dark);
+  width: 100%;
+  position: relative;
+}
+
+.text-light .grid-h-border {
+  border-bottom-color: var(--color-border);
+}
+
+/* Placements */
+.col-span-1 { grid-column: span 1; }
+.col-span-2 { grid-column: span 2; }
+.col-span-3 { grid-column: span 3; }
+.col-span-4 { grid-column: span 4; }
+.col-span-5 { grid-column: span 5; }
+.col-span-6 { grid-column: span 6; }
+.col-span-7 { grid-column: span 7; }
+.col-span-8 { grid-column: span 8; }
+.col-span-9 { grid-column: span 9; }
+.col-span-10 { grid-column: span 10; }
+.col-span-11 { grid-column: span 11; }
+.col-span-12 { grid-column: span 12; }
+
+/* Asymmetrical column starts and ends (Natively flows from Right to Left under dir="rtl") */
+.col-start-1-end-4 { grid-column: 1 / 5; }
+.col-start-1-end-6 { grid-column: 1 / 7; }
+.col-start-1-end-7 { grid-column: 1 / 8; }
+.col-start-5-end-12 { grid-column: 5 / 13; }
+.col-start-6-end-12 { grid-column: 6 / 13; }
+.col-start-7-end-12 { grid-column: 7 / 13; }
+.col-start-8-end-12 { grid-column: 8 / 13; }
+.col-start-2-end-6 { grid-column: 2 / 7; }
+.col-start-3-end-11 { grid-column: 3 / 12; }
+.col-start-4-end-9 { grid-column: 4 / 10; }
+
+/* Structural offsets */
+.offset-row-top-sm { margin-top: var(--spacing-sm); }
+.offset-row-top-md { margin-top: var(--spacing-md); }
+.offset-row-top-lg { margin-top: var(--spacing-lg); }
+
+/* Spacers for extreme negative spaces */
+.spacer-sm { height: var(--spacing-sm); }
+.spacer-md { height: var(--spacing-md); }
+.spacer-lg { height: var(--spacing-lg); }
+.spacer-xl { height: var(--spacing-xl); }
+.spacer-xxl { height: var(--spacing-xxl); }
+
+/* Anchor Elements (relative nodes for our dynamic SVG scroll path) */
+.hud-anchor {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  z-index: 10;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Anchor placement classes - adapted for RTL visual flow */
+.anchor-top-right { top: 0; right: 8.333%; }
+.anchor-mid-left { top: 50%; left: 16.666%; }
+.anchor-bottom-right { bottom: 0; right: 25%; }
+.anchor-top-left { top: 0; left: 8.333%; }
+.anchor-center { top: 50%; left: 50%; }
+
+/* Responsive Grid Adaptation */
+@media (max-width: 1024px) {
+  .swiss-grid {
+    grid-template-columns: repeat(6, 1fr);
+    column-gap: var(--spacing-sm);
+  }
+  
+  .col-start-1-end-4 { grid-column: 1 / 5; }
+  .col-start-1-end-6 { grid-column: 1 / 7; }
+  .col-start-1-end-7 { grid-column: 1 / 7; }
+  .col-start-5-end-12 { grid-column: 3 / 7; }
+  .col-start-6-end-12 { grid-column: 3 / 7; }
+  .col-start-7-end-12 { grid-column: 4 / 7; }
+  .col-start-8-end-12 { grid-column: 4 / 7; }
+  
+  .col-span-4, .col-span-5 { grid-column: span 3; }
+  .col-span-7, .col-span-8, .col-span-9, .col-span-10 { grid-column: span 6; }
+}
+
+@media (max-width: 768px) {
+  .swiss-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: 0 var(--spacing-sm);
+  }
+  
+  .col-span-1, .col-span-2, .col-span-3, .col-span-4, .col-span-5, .col-span-6, 
+  .col-span-7, .col-span-8, .col-span-9, .col-span-10, .col-span-11, .col-span-12,
+  .col-start-1-end-4, .col-start-1-end-6, .col-start-1-end-7, .col-start-5-end-12, 
+  .col-start-6-end-12, .col-start-7-end-12, .col-start-8-end-12, .col-start-2-end-6, 
+  .col-start-3-end-11, .col-start-4-end-9 {
+    width: 100%;
+    grid-column: auto !important;
+  }
+  
+  .spacer-lg { height: var(--spacing-md); }
+  .spacer-xl { height: var(--spacing-lg); }
+  .spacer-xxl { height: var(--spacing-xl); }
+}

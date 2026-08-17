@@ -1,0 +1,2355 @@
+/* Architectural Editorial RTL Styling for WHITE PRIME */
+
+/* ==========================================================================
+   Global Guide Elements & Background Flow
+   ========================================================================== */
+body {
+  background-color: #2F2F28 !important; /* Lock default background color to prevent white gaps */
+  color: var(--white);
+  transition: background-color 0.8s cubic-bezier(0.25, 1, 0.5, 1), color 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  position: relative;
+  overflow-x: hidden;
+  text-align: right;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+
+/* Dynamic Scroll Line Canvas */
+.scroll-path-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Guide Lines Overlay */
+.guide-grid-lines {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.guide-line-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(178, 144, 88, 0.04);
+  height: 100%;
+}
+
+.text-light .guide-line-v {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Dynamic Section Indicators */
+.section-indicator {
+  border-top: 1px solid var(--color-border-dark);
+  padding-top: var(--spacing-xs);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.text-light .section-indicator {
+  border-top-color: var(--color-border);
+}
+
+.ar-label {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-family: var(--font-display);
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: var(--spacing-sm) 0;
+  background-color: transparent;
+  z-index: 100;
+  transition: var(--transition-smooth);
+  color: #FFFFFF !important; /* Force all header text & links to remain pure White */
+}
+
+.site-header.scrolled {
+  background-color: #2F2F28 !important; /* Perfectly match the primary Charcoal background */
+  border-bottom: 1px solid var(--color-border-dark);
+  backdrop-filter: blur(10px);
+  color: #FFFFFF !important;
+}
+
+.brand-logo {
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.logo-image {
+  display: block !important;
+  width: auto !important;
+  height: 90px !important; /* Increased from 48px to compensate for image padding and ensure clear legibility */
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  /* Retain original gold color and transparency - NO FILTERS! */
+}
+.site-nav {
+  display: flex;
+  justify-content: flex-end; /* Align nav items on the left side of the header */
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: var(--spacing-md);
+}
+
+.nav-link {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+  display: inline-block;
+  transition: var(--transition-fast);
+  padding: 0.25rem 0;
+  position: relative;
+  opacity: 1; /* Fully visible by default */
+}
+
+.nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent);
+  margin-left: 0.25rem;
+}
+
+.nav-link:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Custom Cursor & HUD Telemetry
+   ========================================================================== */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 10000;
+  display: none;
+}
+
+.cursor-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transition: width 0.3s, height 0.3s, background-color 0.3s;
+}
+
+@media (pointer: fine) {
+  .custom-cursor-active .custom-cursor {
+    display: block;
+  }
+}
+
+
+
+
+
+/* Section HUD anchors for Scroll Path drawing */
+.hud-anchor {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+  pointer-events: none !important;
+  z-index: -100 !important;
+}
+
+.anchor-top-right {
+  top: 10%;
+  right: 10%;
+}
+
+.anchor-mid-left {
+  top: 50%;
+  left: 10%;
+}
+
+.anchor-bottom-right {
+  bottom: 10%;
+  right: 15%;
+}
+
+.anchor-top-left {
+  top: 15%;
+  left: 15%;
+}
+
+.anchor-center {
+  top: 50%;
+  left: 50%;
+}
+
+/* ==========================================================================
+   Hero / Prologue Section (Text-Light, Heavy Concrete)
+   ========================================================================== */
+.hero-editorial-landing {
+  background-color: #2F2F28 !important; /* Deep Charcoal brand canvas */
+  background-image: linear-gradient(to right, rgba(178, 144, 88, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(178, 144, 88, 0.05) 1px, transparent 1px) !important;
+  background-size: 80px 80px !important;
+  color: #FFFFFF !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  align-items: center !important; /* Centers elements horizontally on the viewport */
+  text-align: center !important;
+  min-height: 100vh !important;
+  width: 100% !important;
+  padding: 15vh 5vw !important; /* Balanced vertical & horizontal breathing room */
+  box-sizing: border-box !important;
+}
+
+.hero-header-spacer {
+  height: 120px !important;
+  width: 100% !important;
+}
+
+.hero-content-container {
+  width: 100% !important;
+  max-width: 1200px !important; /* Cap width for ultra-wide screen balance */
+  margin: 0 auto !important; /* Center horizontally */
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important; /* Force dead-center horizontal alignment */
+  justify-content: center !important;
+  flex-grow: 1 !important;
+  box-sizing: border-box !important;
+}
+
+.hero-editorial-center {
+  margin: auto 0 !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important; /* Force dead-center layout */
+  text-align: center !important; /* Force centered text */
+}
+
+.editorial-eyebrow {
+  font-size: 0.85rem !important;
+  letter-spacing: 0.1em !important;
+  color: var(--gray-mid) !important; /* Muted gray eyebrow */
+  margin-bottom: 1.5rem !important;
+  font-weight: 600 !important;
+}
+
+.editorial-brand-title {
+  font-family: var(--font-editorial) !important; /* Amiri Serif */
+  font-size: clamp(2.5rem, 6vw, 4.8rem) !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important; /* Pure white contrast */
+  line-height: 1.2 !important;
+  margin: 0 0 1.5rem 0 !important;
+}
+
+.editorial-brand-title .title-divider {
+  color: var(--accent) !important; /* Gold // separator */
+  margin: 0 0.5rem !important;
+  font-family: var(--font-display) !important;
+  font-weight: 300 !important;
+}
+
+.editorial-brand-subtext {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1rem, 2vw, 1.3rem) !important;
+  font-weight: 300 !important;
+  color: rgba(255, 255, 255, 0.7) !important; /* Muted white */
+  line-height: 1.6 !important;
+  max-width: 650px !important;
+  margin: 0 !important;
+}
+
+.editorial-cta-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 1rem 2.5rem !important;
+  font-family: var(--font-display) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: #FFFFFF !important;
+  background-color: transparent !important;
+  border: 1px solid var(--accent) !important; /* Gold CTA border */
+  text-decoration: none !important;
+  transition: var(--transition-smooth) !important;
+  gap: 0.75rem !important;
+}
+
+.editorial-cta-btn:hover {
+  background-color: var(--accent) !important; /* Gold background on hover */
+  color: #FFFFFF !important;
+  transform: translateY(-2px) !important;
+}
+
+.editorial-cta-btn .btn-arrow {
+  display: inline-block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.editorial-cta-btn:hover .btn-arrow {
+  transform: translateX(-4px) !important; /* Slide left under RTL */
+}
+
+.editorial-scroll-guide {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important; /* Center the bottom scroll indicator */
+  gap: 0.5rem !important;
+  font-size: 0.75rem !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.scroll-dot-indicator {
+  width: 6px !important;
+  height: 6px !important;
+  background-color: var(--accent) !important;
+  border-radius: 50% !important;
+  animation: bounce-dot 2s infinite !important;
+}
+
+@keyframes bounce-dot {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}
+
+.hero-asymmetric-layout {
+  align-items: center !important;
+  width: 100% !important;
+  row-gap: var(--spacing-md) !important;
+}
+
+.hero-text-block {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; /* Keep it right-aligned inside RTL columns */
+  text-align: right !important;
+}
+
+.hero-exhibit-block {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+}
+
+.hero-exhibit-frame {
+  position: relative !important;
+  width: 100% !important;
+  height: 52vh !important;
+  min-height: 350px !important;
+  overflow: visible !important; /* Allow the scaled-up SVG layers to float outside container limits without clipping */
+  border: none !important; /* Strip container border */
+  background: transparent !important; /* Strip background color */
+  box-shadow: none !important; /* Strip shadow */
+}
+
+.hero-exhibit-svg {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+  background: transparent !important; /* Seamless blending directly on the #2F2F28 background */
+  overflow: visible !important; /* Prevent browser clipping of scaled inner SVG layers */
+}
+
+.isometric-structure {
+  transform: translate(250px, 290px) scale(1.35) !important;
+  transform-origin: center !important;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.hero-exhibit-frame:hover .isometric-structure {
+  transform: translate(250px, 290px) scale(1.42) !important;
+}
+
+.hero-exhibit-metadata {
+  position: absolute !important;
+  bottom: 5px !important; /* Positioned inside the frame to prevent viewport bottom overlaps */
+  left: 0 !important;
+  width: 100% !important;
+  padding: 0.5rem 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  font-size: 0.65rem !important;
+  color: rgba(255, 255, 255, 0.4) !important; /* Muted typography label */
+  border: none !important;
+  background: transparent !important;
+  direction: ltr !important;
+  font-family: var(--font-mono) !important;
+  pointer-events: none !important; /* Ensure it is transparent to hover events */
+}
+
+.hero-title-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 900px !important;
+  margin: auto 0 !important;
+  z-index: 5 !important;
+  opacity: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; /* Aligns grid items right under RTL */
+  text-align: right !important;
+  will-change: opacity;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 6rem); /* Massive, structural typography */
+  font-weight: 800;
+  line-height: 1.05;
+  color: #FFFFFF !important;
+  letter-spacing: normal;
+}
+
+.title-line-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+.stagger-title, .stagger-eyebrow, .stagger-subtitle {
+  display: inline-block;
+  transform: translateY(102%);
+  will-change: transform;
+  color: #FFFFFF !important; /* Force pure white contrast over facade image */
+}
+
+.stagger-title.text-accent {
+  color: #FFFFFF !important; /* Force white headline on initial state */
+}
+
+.hero-arabic-title {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 300;
+  color: #FFFFFF !important; /* Force white for arabic title */
+  font-family: var(--font-editorial);
+}
+
+.hero-meta-block {
+  border-right: 1.5px solid var(--accent); /* Swapped to right border for RTL */
+  border-left: none;
+  padding-right: var(--spacing-sm);
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.65rem;
+  color: var(--gray-mid);
+}
+
+.hero-meta-block span:first-child {
+  color: var(--accent);
+  margin-left: 0.5rem;
+}
+
+/* Left side concrete block image placeholder in RTL Hero */
+.hero-image-col {
+  order: -1; /* Place image on left side of grid layout */
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hero-img-mask-placeholder {
+  width: 100%;
+  height: 520px;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+/* Hero dynamic line drawing canvas overlay */
+.hero-plotting-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1; /* Render behind the scale-down image (z-index 2) and text (z-index 5) */
+}
+
+/* Scroll Indication */
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--spacing-md);
+  left: var(--spacing-md); /* Swapped from right to left for RTL balance */
+  right: auto;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.55rem;
+  color: #FFFFFF !important;
+  letter-spacing: 0.1em;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 80px;
+  background-color: var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.scroll-line::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background-color: var(--accent);
+  animation: scroll-slide 3s infinite cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes scroll-slide {
+  0% { top: -20px; }
+  100% { top: 80px; }
+}
+
+/* ==========================================================================
+   About Us Section (Quiet Luxury, Asymmetrical Grid)
+   ========================================================================== */
+.about-section {
+  position: relative;
+  background-color: var(--bg-dark); /* Charcoal #2F2F28 */
+  padding: 15vh 5vw;
+  overflow: hidden;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr; /* 2-column asymmetrical grid (Right column 1.5fr, Left column 1fr in RTL) */
+  gap: 5vw;
+}
+
+.about-hook-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.section-subtitle {
+  display: block !important;
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.4rem, 3vw, 1.8rem) !important; /* Prominent Arabic Heading Size */
+  font-weight: 800 !important; /* Bold weight */
+  letter-spacing: 0 !important; /* Neutral tracking for Arabic text */
+  color: var(--accent) !important; /* Official Muted Gold */
+  margin-bottom: 1.25rem !important;
+  text-align: right !important;
+  width: 100% !important;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 4vw, 3.2rem) !important;
+  font-weight: 800 !important;
+  color: #FFFFFF !important;
+  line-height: 1.2 !important;
+  margin-bottom: 2rem !important;
+  text-align: right !important;
+  font-family: var(--font-display) !important;
+  width: 100% !important;
+}
+
+.services-header,
+.faq-header {
+  margin-bottom: 3rem !important;
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; /* Aligns to right under RTL */
+  text-align: right !important;
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-weight: 200; /* Ultra-light */
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  color: #FFFFFF;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.about-details-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.about-text-content p {
+  font-size: 1.15rem !important;
+  line-height: 1.9 !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  margin-bottom: 2rem !important;
+  max-width: 580px !important;
+}
+
+.about-text-content p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.about-subtext {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: var(--spacing-xs);
+  letter-spacing: 0.05em;
+  font-family: var(--font-mono);
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem !important; /* Push values down respectfully below paragraphs */
+  width: 100%;
+}
+
+.value-card {
+  border-top: 1px solid rgba(212, 175, 55, 0.3) !important; /* Delicate gold border */
+  padding-top: 1.5rem !important;
+  display: flex;
+  flex-direction: column;
+  background: none !important; /* No solid backgrounds */
+  box-shadow: none !important; /* No box shadows */
+  transition: border-color 0.4s var(--transition-smooth) !important;
+}
+
+.value-num {
+  font-size: 3rem !important;
+  font-weight: 200 !important;
+  color: #B29058 !important; /* Gold color */
+  line-height: 1 !important;
+  margin-bottom: 0.75rem !important;
+  font-family: var(--font-mono);
+}
+
+.value-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.value-desc {
+  font-size: 0.85rem !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  transition: color 0.4s var(--transition-smooth) !important;
+}
+
+/* Subtle Hover Interaction */
+.value-card:hover {
+  border-top-color: #B29058 !important; /* Transition border to pure Gold */
+}
+
+.value-card:hover .value-desc {
+  color: rgba(255, 255, 255, 0.85) !important; /* Brighten text slightly on hover */
+}
+
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+}
+
+/* ==========================================================================
+   Manifesto Section
+   ========================================================================== */
+.manifesto-section {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.manifesto-headline {
+  margin-top: var(--spacing-md);
+  position: relative;
+  z-index: 3;
+}
+
+.manifesto-copy {
+  position: relative;
+  z-index: 3;
+}
+
+/* Abstract Minimalist Structural SVG */
+.manifesto-structure-container {
+  position: absolute;
+  top: 10%;
+  left: 5%; /* Align inside left negative space */
+  width: 300px;
+  height: 500px;
+  z-index: 1; /* Render behind text (z-index 3) and above section background */
+  pointer-events: none;
+}
+
+.manifesto-structure-svg line {
+  stroke: var(--accent);
+  stroke-opacity: 0.2; /* Restrained Gold at 20% opacity */
+  stroke-width: 0.75px;
+  will-change: stroke-dashoffset;
+}
+
+.editorial-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: inherit;
+  letter-spacing: normal;
+}
+
+.editorial-arabic-heading {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.2rem, 3.2vw, 2.2rem);
+  color: var(--accent);
+  margin-top: 0.5rem;
+}
+
+.manifesto-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.manifesto-paragraph {
+  font-family: var(--font-editorial);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.manifesto-paragraph.font-light {
+  font-size: 1.05rem;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Services Section (Hover image preview interaction)
+   ========================================================================== */
+.services-section {
+  background-color: var(--bg-dark) !important; /* Solid dark Charcoal #2F2F28 */
+  color: #FFFFFF !important;
+  padding: 15vh 5vw;
+  position: relative !important;
+  z-index: 5 !important; /* Stack in front of page-wide SVG scroll path to prevent overlaps */
+}
+
+.services-section .section-title {
+  color: #FFFFFF !important;
+}
+
+.editorial-services-list {
+  list-style: none;
+  margin-top: var(--spacing-md);
+}
+
+.service-item {
+  height: 110px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.1) !important; /* Delicate border line */
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+.service-title-wrap {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  text-align: right !important;
+}
+
+.service-name {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2vw, 1.8rem);
+  font-weight: 700;
+  color: #FFFFFF !important;
+}
+
+.service-arabic {
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
+  color: var(--gray-mid) !important; /* Muted English subtitle */
+}
+
+.service-meta-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.5rem !important;
+  margin-right: auto !important; /* Align technical metadata on the visual left visual under RTL */
+  margin-left: 0 !important;
+}
+
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent) !important; /* Muted gold number */
+  width: auto !important;
+  direction: ltr;
+}
+
+.service-arrow {
+  font-size: 1.25rem;
+  color: var(--accent) !important; /* Gold arrow */
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s;
+  transform: none !important; /* Reset default arrows */
+}
+
+/* Hover effects */
+.service-item:hover {
+  border-bottom-color: var(--accent) !important;
+}
+
+.service-item:hover .service-title-wrap {
+  transform: translateX(-10px) !important; /* Slide left under RTL */
+}
+
+.service-item:hover .service-arrow {
+  transform: translateX(-5px) !important;
+}
+
+/* Dynamic preview panel (sticky frame) */
+.service-preview-panel {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: sticky;
+  top: 15vh;
+}
+
+.preview-frame {
+  width: 100%;
+  height: 380px;
+  border: 1px solid var(--color-border-dark);
+  background-color: var(--gray-light);
+  position: relative;
+  overflow: hidden;
+}
+
+.preview-img-holder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+.preview-img-holder.active {
+  opacity: 0.85;
+  visibility: visible;
+}
+
+.preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.preview-metadata {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.75);
+  color: var(--white);
+  padding: 0.4rem var(--spacing-sm);
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.55rem;
+  z-index: 10;
+  border-top: 1px solid var(--accent);
+  direction: ltr; /* Keeps parameters code formatted */
+}
+
+/* ==========================================================================
+   Approach / Sequential Timeline (Text Light)
+   ========================================================================== */
+.approach-section {
+  background-color: var(--bg-dark);
+  color: var(--white);
+}
+
+.approach-headline {
+  margin-top: var(--spacing-md);
+  position: sticky;
+  top: 20vh;
+  height: fit-content;
+}
+.process-flow-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.process-node {
+  position: relative;
+  padding-right: 0;
+  padding-left: 0;
+  transition: var(--transition-smooth);
+}
+
+.node-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.node-arabic {
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
+  color: var(--gray-mid);
+  display: block;
+  margin-bottom: var(--spacing-xs);
+}
+
+.node-desc {
+  font-family: var(--font-editorial);
+  font-size: 1.1rem;
+  line-height: 1.45;
+  font-weight: 300;
+  color: var(--gray-light);
+}
+
+/* ==========================================================================
+   Asymmetric Projects Exhibition Section
+   ========================================================================== */
+.projects-section {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.project-exhibit-row {
+  margin-top: var(--spacing-lg);
+  align-items: center;
+}
+
+.project-media-block {
+  position: relative;
+}
+
+.project-img-frame {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border-dark);
+  position: relative;
+}
+
+.exhibit-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(100%) contrast(1.1);
+  transition: transform 6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.project-img-frame:hover .exhibit-img {
+  transform: scale(1.03);
+}
+
+.project-num-badge {
+  position: absolute;
+  top: var(--spacing-sm);
+  right: var(--spacing-sm); /* Swapped from left to right for RTL */
+  left: auto;
+  background-color: var(--black);
+  border: 1px solid var(--accent);
+  color: var(--white);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.55rem;
+  z-index: 10;
+  direction: ltr;
+}
+
+/* Specifications block */
+.project-metadata-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.project-meta-label {
+  font-size: 0.65rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  direction: ltr;
+  text-align: right;
+}
+
+.project-exhibit-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.project-arabic-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(1rem, 2.2vw, 1.5rem);
+  color: var(--gray-mid);
+}
+
+.exhibit-spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  margin-top: var(--spacing-sm);
+}
+
+.exhibit-spec-table td {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border-dark);
+  text-align: right;
+}
+
+.exhibit-spec-table td:first-child {
+  color: var(--accent);
+  width: 35%;
+}
+
+.exhibit-spec-table td:last-child {
+  color: inherit;
+  font-weight: bold;
+}
+
+.exhibit-description {
+  font-family: var(--font-editorial);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  font-weight: 300;
+  color: var(--gray-dark);
+}
+
+/* Grayscale invert layout for blueprints */
+.grayscale-invert {
+  filter: invert(1) grayscale(1) contrast(1.2) brightness(0.95) !important;
+}
+
+.split-metadata-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--color-border-dark);
+  padding-top: 0.4rem;
+  font-size: 0.6rem;
+  color: var(--accent);
+  direction: ltr;
+}
+
+/* Full Width Exhibit Banner */
+.project-exhibit-row-full {
+  width: 100%;
+  margin-top: var(--spacing-lg);
+}
+
+.full-img-mask {
+  width: 100%;
+  height: 60vh;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border-dark);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.full-exhibit-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%) contrast(1.15);
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+}
+
+.full-img-mask:hover .full-exhibit-img {
+  transform: scale(1.0);
+}
+
+.full-img-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(0deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 60%);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: var(--spacing-md);
+}
+
+.full-img-content {
+  width: 100%;
+}
+
+.text-right-desktop {
+  text-align: left; /* Swapped to left for RTL desktop coordinate alignments */
+  align-self: flex-end;
+}
+
+/* ==========================================================================
+   Why Us Section (The Standard)
+   ========================================================================== */
+.why-us-section {
+  background-color: var(--white);
+  color: var(--black);
+}
+
+.editorial-heading-huge {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.editorial-arabic-heading-huge {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+  color: var(--gray-mid);
+  margin-top: 0.5rem;
+}
+
+/* Huge typographic principles layout */
+.principles-typography-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: var(--spacing-md);
+  border-top: 1.5px solid var(--black);
+  padding-top: var(--spacing-md);
+}
+
+.principle-item {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  opacity: 1; /* Default full visibility on load */
+  filter: none;
+  transform: translateY(0);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+/* Parent grid hover dynamics: dim non-hovered items to 0.3 and 50% grayscale */
+.principles-typography-grid:hover .principle-item {
+  opacity: 0.3;
+  filter: grayscale(50%);
+}
+
+/* Specific active/hover item scales up, removes grayscale, and snaps to full opacity */
+.principles-typography-grid .principle-item:hover,
+.principles-typography-grid .principle-item.hovered {
+  opacity: 1.0 !important;
+  filter: none !important;
+  transform: translateY(-4px) !important;
+}
+
+.principle-num {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  direction: ltr;
+  text-align: right;
+}
+
+.principle-item h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 2rem);
+  font-weight: 700;
+  color: var(--accent) !important; /* Gold title */
+  position: relative;
+  display: inline-block;
+  align-self: flex-start; /* Fit the underline precisely to the text width in RTL */
+  margin-bottom: 0.5rem;
+  padding-bottom: 4px;
+  transition: text-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.principles-typography-grid .principle-item:hover h3,
+.principles-typography-grid .principle-item.hovered h3 {
+  text-shadow: 0 0 8px rgba(178, 144, 88, 0.4); /* Glow gold accent on hover */
+}
+
+.principle-item h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0; /* Align right for RTL */
+  width: 0;
+  height: 2px;
+  background-color: var(--accent);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 4px var(--accent); /* Muted gold glow */
+}
+
+.principle-item:hover h3::after,
+.principle-item.hovered h3::after {
+  width: 100%;
+}
+
+.principle-arabic {
+  font-family: var(--font-editorial);
+  font-size: 0.95rem;
+  color: var(--gray-mid);
+  margin-top: 0.25rem;
+}
+
+/* ==========================================================================
+   FAQ Section (الأسئلة الشائعة)
+   ========================================================================== */
+.faq-section {
+  background-color: var(--bg-dark);
+  color: var(--white);
+  position: relative;
+  z-index: 5;
+}
+
+.faq-container {
+  max-width: 800px !important;
+  margin: 3rem auto 0 auto !important;
+  padding: 0 1.5rem !important;
+  width: 100% !important;
+}
+
+.faq-list {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  width: 100% !important;
+}
+
+.faq-trigger {
+  width: 100% !important;
+  background: none !important;
+  border: none !important;
+  padding: 2rem 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  cursor: pointer !important;
+  text-align: right !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-editorial) !important;
+  transition: color 0.3s ease !important;
+}
+
+.faq-trigger:hover {
+  color: var(--accent) !important;
+}
+
+.faq-question {
+  font-size: 1.2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  color: #FFFFFF !important;
+  transition: color 0.3s ease !important;
+}
+
+.faq-trigger:hover .faq-question {
+  color: var(--accent) !important;
+}
+
+/* Delicate Gold plus sign (+) at the far left */
+.faq-icon-plus {
+  position: relative !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+  margin-right: 2rem !important; /* Spacing under RTL to push text */
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.faq-icon-plus::before,
+.faq-icon-plus::after {
+  content: '' !important;
+  position: absolute !important;
+  background-color: var(--accent) !important; /* Gold */
+}
+
+/* Horizontal line */
+.faq-icon-plus::before {
+  top: 6px !important;
+  left: 0 !important;
+  width: 14px !important;
+  height: 2px !important;
+}
+
+/* Vertical line */
+.faq-icon-plus::after {
+  top: 0 !important;
+  left: 6px !important;
+  width: 2px !important;
+  height: 14px !important;
+}
+
+/* Smooth rotate 45 degrees when item is active */
+.faq-item.active .faq-icon-plus {
+  transform: rotate(45deg) !important;
+}
+
+.faq-answer-wrapper {
+  max-height: 0; /* Removed !important to allow inline JS style modification */
+  overflow: hidden !important;
+  transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.faq-answer {
+  padding-bottom: 2rem !important;
+  text-align: right !important;
+}
+
+.faq-answer p {
+  font-size: 1rem !important;
+  line-height: 1.8 !important;
+  color: rgba(255, 255, 255, 0.6) !important; /* Muted reading copy */
+  margin: 0 !important;
+}
+
+/* ==========================================================================
+   Foundry Section (Site Report Form - Text Light)
+   ========================================================================== */
+.foundry-section {
+  background-color: var(--bg-dark);
+  color: var(--white);
+  position: relative;
+  z-index: 5; /* Pushes the page-wide SVG scroll path canvas behind this section */
+  border: none !important;
+  margin-top: 120px !important; /* Generous top margin for distinct vertical separation */
+  padding: var(--spacing-md) 0 !important; /* Comfortable internal vertical padding */
+}
+
+.foundry-section::before,
+.foundry-section::after {
+  display: none !important;
+  background: none !important;
+  border: none !important;
+}
+
+#foundry .section-indicator {
+  border-top: none !important; /* NUKE THE WHITE LINE */
+  padding-top: 0 !important;
+}
+
+.foundry-left {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  text-align: right !important;
+  align-items: flex-start !important;
+  direction: rtl !important;
+  width: 100% !important;
+}
+
+.foundry-left h2.editorial-heading {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.contact-editorial-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.75rem !important;
+  margin-top: 2rem !important;
+  text-align: right !important;
+  align-items: flex-start !important; /* Flex-start in RTL starts on the right */
+  direction: rtl !important;
+  width: 100% !important;
+}
+
+.contact-item {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.35rem !important;
+  text-align: right !important;
+  align-items: flex-start !important;
+  width: 100% !important;
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5); /* Subtle label color */
+  font-family: var(--font-mono);
+  letter-spacing: 0.05em;
+  text-align: right !important;
+}
+
+.contact-val {
+  font-size: 1.15rem;
+  color: #FFFFFF; /* Pure white actual info */
+  font-family: var(--font-editorial);
+  text-align: right !important;
+}
+
+.contact-val a {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-val a:hover {
+  color: var(--accent);
+}
+
+.foundry-right {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  align-self: start !important; /* Align form to top of its grid cell */
+}
+
+/* Form */
+.field-report-form {
+  border: none !important;
+  background: transparent !important; /* Sit directly on Charcoal background */
+  width: 100%;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.form-body {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem !important; /* Reduced vertical gap */
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  border: none !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important; /* Single thin bottom border */
+  padding: 0.85rem 0 !important; /* Reduced vertical padding */
+  align-items: stretch !important;
+}
+
+.form-row:first-child {
+  padding-top: 0 !important; /* Pull form to the very top, aligning with left block */
+}
+
+.form-row-textarea {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.form-input {
+  background: none !important;
+  border: none !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-editorial) !important;
+  font-size: 1.15rem !important;
+  width: 100% !important;
+  outline: none !important;
+  text-align: right !important;
+  padding: 0.5rem 0 !important;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.35) !important;
+  font-style: normal !important;
+}
+
+.form-select {
+  appearance: none !important;
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23B29058' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/><path d='M0 0h24v24H0z' fill='none'/></svg>") !important;
+  background-repeat: no-repeat !important;
+  background-position: left center !important; /* Swapped to left center for RTL */
+  padding-left: 2rem !important;
+  color: rgba(255, 255, 255, 0.75) !important;
+  cursor: pointer !important;
+}
+
+.form-select option {
+  background-color: var(--bg-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.form-textarea {
+  resize: vertical !important;
+  min-height: 100px !important;
+  line-height: 1.6 !important;
+}
+
+.form-footer-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.form-submit-btn {
+  background-color: transparent !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--accent) !important;
+  padding: 0.75rem 2rem !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  font-size: 0.85rem !important;
+  margin-top: 1.5rem !important;
+}
+
+.form-submit-btn:hover {
+  background-color: var(--accent) !important;
+  color: var(--black) !important;
+}
+
+.form-submit-btn .btn-arrow {
+  transition: transform 0.2s ease;
+  transform: scaleX(-1); /* Points left in RTL */
+}
+
+.form-submit-btn:hover .btn-arrow {
+  transform: translateX(-4px) scaleX(-1);
+}
+
+.form-feedback-message {
+  padding: 0.75rem;
+  margin: var(--spacing-sm) 0 0 0;
+  border: 1px solid var(--accent) !important;
+  font-size: 0.85rem !important;
+  background-color: rgba(178, 144, 88, 0.1) !important;
+  color: var(--white) !important;
+  direction: rtl !important;
+  text-align: right !important;
+}
+
+/* ==========================================================================
+   Footer Section
+   ========================================================================== */
+.site-footer {
+  background-color: #20201C !important; /* Darker Charcoal Background */
+  color: var(--white);
+  padding: 8vh 5vw !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  position: relative !important;
+  z-index: 10 !important; /* Higher z-index to cover background lines */
+  margin-bottom: 0 !important;
+}
+
+/* Brute-force RTL alignment for the footer grid and all its descendants */
+.site-footer,
+.site-footer *,
+.footer-grid,
+.footer-grid *,
+.footer-col,
+.footer-col * {
+  text-align: right !important;
+  align-items: flex-start !important;
+  direction: rtl !important;
+}
+
+.footer-grid {
+  display: grid !important;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr !important; /* 4-column RTL layout */
+  gap: 3vw !important;
+  direction: rtl !important;
+  text-align: right !important;
+  width: 100% !important;
+  align-items: flex-start !important;
+}
+
+.footer-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; /* RTL right-aligned */
+  text-align: right !important;
+  direction: rtl !important;
+}
+
+.footer-logo-lockup {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important; /* RTL right-aligned logo */
+  gap: 0.25rem !important;
+  margin-bottom: 1.5rem !important;
+  text-align: right !important;
+}
+
+.footer-logo-wp {
+  font-family: var(--font-display) !important;
+  font-size: 2.2rem !important;
+  font-weight: 900 !important;
+  color: var(--accent) !important; /* Gold */
+  line-height: 1 !important;
+  letter-spacing: -1px !important;
+}
+
+.footer-logo-text {
+  font-family: var(--font-mono) !important;
+  font-size: 0.75rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  letter-spacing: 2px !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+}
+
+.footer-brand-desc {
+  font-size: 0.95rem !important;
+  line-height: 1.75 !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+  margin-bottom: 1.75rem !important;
+  max-width: 340px !important;
+}
+
+.footer-social-links {
+  display: flex !important;
+  gap: 0.75rem !important;
+  align-items: center !important;
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.footer-social-link {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 0.85rem !important;
+  transition: color 0.3s ease !important;
+}
+
+.footer-social-link:hover {
+  color: var(--accent) !important;
+}
+
+.footer-col-title {
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: var(--accent) !important; /* Gold */
+  margin-bottom: 1.5rem !important;
+  text-align: right !important;
+  width: 100% !important;
+  display: block !important;
+}
+
+.footer-link-list {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important; /* Clean vertical stack with 1rem gap */
+  text-align: right !important;
+  align-items: flex-start !important;
+}
+
+.footer-link-list a {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 0.95rem !important;
+  transition: color 0.3s ease !important;
+  display: inline-block !important;
+}
+
+.footer-link-list a:hover {
+  color: var(--accent) !important;
+}
+
+.footer-contact-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important; /* Larger gap between contact items */
+  width: 100% !important;
+  text-align: right !important;
+  align-items: flex-start !important;
+}
+
+.footer-contact-item {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important; /* Small gap between label and value */
+  text-align: right !important;
+  align-items: flex-start !important;
+}
+
+.footer-contact-label {
+  font-size: 0.8rem !important;
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-family: var(--font-mono) !important;
+  text-align: right !important;
+}
+
+.footer-contact-val {
+  font-size: 1.05rem !important;
+  color: #FFFFFF !important;
+  text-align: right !important;
+}
+
+.footer-contact-val a {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  transition: color 0.3s ease !important;
+}
+
+.footer-contact-val a:hover {
+  color: var(--accent) !important;
+}
+
+.footer-bottom-area {
+  border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+  padding-top: 2rem !important;
+  margin-top: 3rem !important;
+  width: 100% !important;
+}
+
+.footer-bottom-inner {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  flex-wrap: wrap !important;
+  gap: 1.5rem !important;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.4) !important;
+  font-size: 0.85rem !important;
+  font-family: var(--font-mono) !important;
+}
+
+.footer-scroll-top {
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  font-size: 0.85rem !important;
+  transition: color 0.3s ease !important;
+}
+
+.footer-scroll-top:hover {
+  color: var(--accent) !important;
+}
+
+/* WhatsApp Floating Button */
+.whatsapp-float {
+  position: fixed !important;
+  bottom: 30px !important;
+  left: 30px !important; /* Bottom left */
+  width: 56px !important;
+  height: 56px !important;
+  background-color: var(--accent) !important; /* Gold */
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+  z-index: 9999 !important;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.3s ease !important;
+  text-decoration: none !important;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1) translateY(-4px) !important;
+  background-color: #FFFFFF !important;
+}
+
+.whatsapp-float svg {
+  width: 28px !important;
+  height: 28px !important;
+  fill: #20201C !important;
+  transition: fill 0.3s ease !important;
+}
+
+.whatsapp-float:hover svg {
+  fill: var(--accent) !important;
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2.5rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+  .footer-bottom-inner {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+}
+
+/* ==========================================================================
+   Animations & Reveals
+   ========================================================================== */
+.scroll-reveal-step {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal-step.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 1024px) {
+  .principles-typography-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: var(--spacing-md);
+  }
+  
+  .service-preview-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    background-color: var(--bg-dark);
+  }
+  
+  body:not(.text-light) .site-header {
+    background-color: var(--white);
+  }
+
+  .site-nav {
+    justify-content: center;
+    margin-top: 0.5rem;
+  }
+  
+  .nav-links {
+    gap: var(--spacing-sm);
+  }
+  
+  .hero-editorial-landing {
+    padding: 12vh 5vw 8vh 5vw !important; /* Mobile breathing room */
+    align-items: flex-start !important;
+    text-align: right !important;
+  }
+
+  .hero-asymmetric-layout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2.5rem !important;
+    width: 100% !important;
+  }
+
+  .hero-text-block {
+    width: 100% !important;
+    align-items: flex-start !important;
+    text-align: right !important;
+  }
+
+  .hero-exhibit-block {
+    width: 100% !important;
+    margin-top: 1rem !important;
+  }
+
+  .hero-exhibit-frame {
+    height: 38vh !important;
+    min-height: 260px !important;
+  }
+
+  .principles-typography-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .full-img-mask {
+    height: 350px;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .form-label {
+    width: 100%;
+  }
+
+  .foundry-right {
+    margin-top: var(--spacing-md) !important; /* Comfortable spacing between contact info and form on mobile */
+  }
+
+  .footer-meta-ending {
+    margin-top: var(--spacing-md);
+  }
+  
+  .scroll-path-svg {
+    display: none;
+  }
+}
+
+/* Header User Menu & Dropdown Styles */
+.nav-user-menu {
+  position: relative !important;
+}
+
+.nav-user-trigger {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+.user-avatar-icon {
+  width: 16px !important;
+  height: 16px !important;
+  stroke: var(--accent) !important; /* Gold avatar icon */
+  transition: transform 0.3s ease !important;
+}
+
+.nav-user-trigger:hover .user-avatar-icon {
+  transform: scale(1.15) !important;
+}
+
+.user-dropdown-menu {
+  position: absolute !important;
+  top: 100% !important;
+  left: 0 !important; /* Align to the left under RTL */
+  right: auto !important;
+  background-color: #2F2F28 !important; /* Matches header scrolled bg */
+  border: 1px solid var(--accent) !important;
+  padding: 1rem !important;
+  display: none !important; /* Hidden by default */
+  flex-direction: column !important;
+  gap: 0.75rem !important;
+  z-index: 1000 !important;
+  min-width: 200px !important;
+  margin-top: 0.5rem !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+  animation: dropdown-fade-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.user-dropdown-menu.active {
+  display: flex !important; /* Shown when active */
+}
+
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-header {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.25rem !important;
+  text-align: right !important;
+}
+
+.dropdown-welcome {
+  font-size: 0.7rem !important;
+  color: var(--gray-mid) !important;
+}
+
+.dropdown-username {
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+}
+
+.dropdown-divider {
+  height: 1px !important;
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  width: 100% !important;
+  margin: 0.25rem 0 !important;
+}
+
+.dropdown-item {
+  font-size: 0.85rem !important;
+  color: var(--gray-light) !important;
+  text-decoration: none !important;
+  transition: color 0.25s !important;
+  text-align: right !important;
+  padding: 0.25rem 0 !important;
+}
+
+.dropdown-item:hover {
+  color: var(--accent) !important; /* Gold hover */
+}
+
+.dropdown-logout-btn {
+  color: #ff6b6b !important; /* Red logout link */
+}
+
+.dropdown-logout-btn:hover {
+  color: #ff8787 !important;
+}
+
+/* ==========================================================================
+   Bilingual LTR Layout & Typography Flipping
+   ========================================================================== */
+html[dir="ltr"] body,
+html[dir="ltr"] p,
+html[dir="ltr"] h1,
+html[dir="ltr"] h2,
+html[dir="ltr"] h3,
+html[dir="ltr"] h4,
+html[dir="ltr"] h5,
+html[dir="ltr"] h6,
+html[dir="ltr"] span,
+html[dir="ltr"] div,
+html[dir="ltr"] input,
+html[dir="ltr"] textarea,
+html[dir="ltr"] select,
+html[dir="ltr"] button,
+html[dir="ltr"] label,
+html[dir="ltr"] form,
+html[dir="ltr"] a {
+  text-align: left;
+}
+
+html[dir="ltr"] .site-header,
+html[dir="ltr"] .site-nav {
+  direction: ltr !important;
+}
+
+html[dir="ltr"] .nav-links {
+  justify-content: flex-end !important;
+}
+
+html[dir="ltr"] .btn-arrow {
+  display: inline-block !important;
+  transform: scaleX(-1) !important;
+}
+
+html[dir="ltr"] .category-eyebrow,
+html[dir="ltr"] .category-eyebrow span,
+html[dir="ltr"] .editorial-eyebrow {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .about-values-grid {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .dropdown-item {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .faq-question {
+  flex-direction: row-reverse !important;
+  justify-content: space-between !important;
+}
+
+html[dir="ltr"] .faq-toggle {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Form auth-required overlay text layout */
+html[dir="ltr"] .auth-required-text {
+  text-align: center !important;
+}
+
+/* Language switch button styling */
+.lang-toggle-btn {
+  background: transparent !important;
+  border: 1px solid var(--accent) !important;
+  color: var(--accent) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  padding: 0.25rem 0.50rem !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  border-radius: 2px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center;
+}
+
+.lang-toggle-btn:hover {
+  background: var(--accent) !important;
+  color: #000000 !important;
+}
+
+/* ==========================================================================
+   Global LTR Text Alignment Enforcements
+   ========================================================================== */
+html[dir="ltr"] .hero-text-block,
+html[dir="ltr"] .editorial-brand-title,
+html[dir="ltr"] .editorial-brand-subtext,
+html[dir="ltr"] .about-hook-col,
+html[dir="ltr"] .about-heading,
+html[dir="ltr"] .about-subtext,
+html[dir="ltr"] .about-text-content,
+html[dir="ltr"] .value-card,
+html[dir="ltr"] .manifesto-headline,
+html[dir="ltr"] .editorial-heading,
+html[dir="ltr"] .editorial-arabic-heading,
+html[dir="ltr"] .manifesto-copy,
+html[dir="ltr"] .manifesto-paragraph,
+html[dir="ltr"] .services-header,
+html[dir="ltr"] .section-title,
+html[dir="ltr"] .section-subtitle,
+html[dir="ltr"] .service-title-wrap,
+html[dir="ltr"] .service-name,
+html[dir="ltr"] .service-arabic,
+html[dir="ltr"] .approach-headline,
+html[dir="ltr"] .process-node,
+html[dir="ltr"] .node-title,
+html[dir="ltr"] .node-arabic,
+html[dir="ltr"] .node-desc,
+html[dir="ltr"] .standard-headline,
+html[dir="ltr"] .editorial-heading-huge,
+html[dir="ltr"] .editorial-arabic-heading-huge,
+html[dir="ltr"] .principle-item,
+html[dir="ltr"] .principle-arabic,
+html[dir="ltr"] .faq-header,
+html[dir="ltr"] .faq-question,
+html[dir="ltr"] .faq-answer,
+html[dir="ltr"] .foundry-left,
+html[dir="ltr"] .editorial-lead,
+html[dir="ltr"] .contact-editorial-stack,
+html[dir="ltr"] .contact-item,
+html[dir="ltr"] .contact-label,
+html[dir="ltr"] .contact-val,
+html[dir="ltr"] .footer-col,
+html[dir="ltr"] .footer-col-title,
+html[dir="ltr"] .footer-brand-desc,
+html[dir="ltr"] .footer-contact-label,
+html[dir="ltr"] .footer-contact-val,
+html[dir="ltr"] .footer-copyright {
+  text-align: left !important;
+}
+
+/* ==========================================================================
+   Asymmetrical Grid Layout Mirroring (Typography Left, Media Right)
+   ========================================================================== */
+html[dir="ltr"] .hero-text-block {
+  grid-column: 1 / 8 !important; /* Span 7 columns to give the longer English title enough space */
+}
+
+html[dir="ltr"] .hero-exhibit-block {
+  grid-column: 8 / 13 !important; /* Span 5 columns for the smaller 3D graphic */
+}
+
+html[dir="ltr"] .services-list-wrapper {
+  grid-column: 1 / 8 !important;
+}
+
+html[dir="ltr"] .service-preview-panel {
+  grid-column: 8 / 13 !important;
+}
+
+html[dir="ltr"] .manifesto-structure-container {
+  left: auto !important;
+  right: 5% !important;
+}
+
+/* ==========================================================================
+   Form Input Alignments & Direction-based Select Arrow swaps
+   ========================================================================== */
+html[dir="ltr"] .form-input,
+html[dir="ltr"] .form-textarea,
+html[dir="ltr"] .form-select {
+  text-align: left !important;
+}
+
+html[dir="ltr"] .form-select {
+  background-position: right center !important;
+  padding-right: 2rem !important;
+  padding-left: 0.5rem !important;
+}
+
+html[dir="ltr"] .form-feedback-message {
+  direction: ltr !important;
+  text-align: left !important;
+}
+
+/* ==========================================================================
+   Foundry / Contact stack overrides (Removing hardcoded RTL and colons alignment)
+   ========================================================================== */
+html[dir="ltr"] .foundry-left,
+html[dir="ltr"] .contact-editorial-stack {
+  direction: ltr !important;
+}
+
+/* ==========================================================================
+   Footer Section LTR overrides (Fixing layouts, direction, and logo alignments)
+   ========================================================================== */
+html[dir="ltr"] .site-footer,
+html[dir="ltr"] .site-footer *,
+html[dir="ltr"] .footer-grid,
+html[dir="ltr"] .footer-grid *,
+html[dir="ltr"] .footer-col,
+html[dir="ltr"] .footer-col * {
+  text-align: left !important;
+  direction: ltr !important;
+}
+
+html[dir="ltr"] .footer-grid {
+  grid-template-columns: 2fr 1fr 1fr 1.5fr !important;
+}
+
+html[dir="ltr"] .footer-logo-lockup {
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+/* ==========================================================================
+   Absolute offsets, margins & visual element flips
+   ========================================================================== */
+html[dir="ltr"] .hero-meta-block {
+  border-left: 1.5px solid var(--accent) !important;
+  border-right: none !important;
+  padding-left: var(--spacing-sm) !important;
+  padding-right: 0 !important;
+}
+
+html[dir="ltr"] .hero-exhibit-metadata {
+  right: auto !important;
+  left: 0 !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+}
+
+html[dir="ltr"] .scroll-indicator {
+  left: auto !important;
+  right: var(--spacing-md) !important;
+}
+
+html[dir="ltr"] .project-num-badge {
+  right: auto !important;
+  left: var(--spacing-sm) !important;
+}
+
+html[dir="ltr"] .text-right-desktop {
+  text-align: right !important;
+}
+
+html[dir="ltr"] .principle-item h3::after {
+  right: auto !important;
+  left: 0 !important;
+}
+
+html[dir="ltr"] .faq-icon-plus {
+  margin-right: 0 !important;
+  margin-left: 2rem !important;
+}
+
+html[dir="ltr"] .user-dropdown-menu {
+  left: auto !important;
+  right: 0 !important;
+}
+
+html[dir="ltr"] .service-meta-left {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+html[dir="ltr"] .service-arrow {
+  display: inline-block !important;
+  transform: scaleX(-1) !important;
+}
+
+/* English-First typographic tweaks */
+html[dir="ltr"] .editorial-brand-title {
+  font-size: clamp(2rem, 4.8vw, 4rem) !important;
+}
+
+html[dir="ltr"] .form-submit-btn:hover .btn-arrow {
+  transform: translateX(4px) scaleX(-1) !important;
+}
+
+/* Mirror HUD anchors horizontally for LTR scroll path rendering */
+html[dir="ltr"] .anchor-top-left {
+  left: auto !important;
+  right: 15% !important;
+}
+
+html[dir="ltr"] .anchor-mid-left {
+  left: auto !important;
+  right: 10% !important;
+}
+
+html[dir="ltr"] .anchor-bottom-right {
+  right: auto !important;
+  left: 15% !important;
+}
+
+html[dir="ltr"] .anchor-top-right {
+  right: auto !important;
+  left: 10% !important;
+}

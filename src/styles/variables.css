@@ -1,0 +1,82 @@
+/* Design Tokens & Variables for WHITE PRIME - Arabic-First RTL */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syncopate:wght@400;700&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  /* Color Palette */
+  --bg-dark: #2F2F28;
+  --accent: #B29058;
+  --black: #000000;
+  --white: #FFFFFF;
+  --gray-light: #F7F7F6;
+  --gray-mid: #8E8E88;
+  --gray-dark: #1F1F1A;
+  
+  /* Semi-transparent variations for borders/drafting lines */
+  --color-border: rgba(178, 144, 88, 0.15);
+  --color-border-strong: rgba(178, 144, 88, 0.4);
+  --color-border-dark: rgba(47, 47, 40, 0.12);
+  --color-grid-overlay: rgba(178, 144, 88, 0.02);
+
+  /* Fonts */
+  --font-display: 'Cairo', sans-serif;         /* Architectural Arabic Headings */
+  --font-editorial: 'Amiri', serif;            /* Editorial Arabic Paragraphs */
+  --font-mono: 'Space Mono', monospace;        /* English Technical Metadata */
+  --font-display-en: 'Syncopate', sans-serif;  /* English Brand Accent */
+
+  /* Spacings (Architectural Proportions) */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2.5rem;
+  --spacing-lg: 5rem;
+  --spacing-xl: 9rem;
+  --spacing-xxl: 14rem;
+  
+  /* Transitions */
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-cinematic: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Swapped font tokens for English LTR mode */
+html[dir="ltr"] {
+  --font-display: 'Inter', sans-serif;
+  --font-editorial: 'Playfair Display', serif;
+}
+
+/* Reset & Base Rules */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-editorial);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  min-height: 100vh;
+  background-color: var(--white);
+  color: var(--black);
+}
+
+/* Custom Selection Style */
+::selection {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+/* Hide default cursor on desktop to support the interactive coordinates HUD */
+@media (pointer: fine) {
+  .custom-cursor-active body {
+    cursor: none;
+  }
+}
