@@ -11,6 +11,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Check active session on load
   async function checkSession() {
+    if (!supabase) {
+      console.warn('Supabase is not configured.');
+      return;
+    }
     try {
       const { data: { session }, error } = await supabase.auth.getSession();
       if (error) throw error;
@@ -127,6 +131,16 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.innerHTML = 'جاري التحقق...';
       loginFeedback.style.display = 'none';
 
+      if (!supabase) {
+        loginFeedback.style.display = 'block';
+        loginFeedback.style.color = '#ff6b6b';
+        loginFeedback.style.borderColor = '#ff6b6b';
+        loginFeedback.textContent = 'بوابة البيانات غير مهيأة. يرجى إضافة مفاتيح Supabase في إعدادات Vercel لتتمكن من تسجيل الدخول.';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        return;
+      }
+
       try {
         const { data, error } = await supabase.auth.signInWithPassword({
           email,
@@ -175,6 +189,16 @@ document.addEventListener('DOMContentLoaded', () => {
       const originalText = submitBtn.innerHTML;
       submitBtn.innerHTML = 'جاري تسجيل البيانات...';
       signupFeedback.style.display = 'none';
+
+      if (!supabase) {
+        signupFeedback.style.display = 'block';
+        signupFeedback.style.color = '#ff6b6b';
+        signupFeedback.style.borderColor = '#ff6b6b';
+        signupFeedback.textContent = 'بوابة البيانات غير مهيأة. يرجى إضافة مفاتيح Supabase في إعدادات Vercel لتتمكن من إنشاء حساب.';
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalText;
+        return;
+      }
 
       try {
         const { data, error } = await supabase.auth.signUp({
