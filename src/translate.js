@@ -188,6 +188,7 @@ export const translations = {
     admin_tab_clients: '👥 حسابات العملاء',
     admin_tab_quotations: '📝 منشئ العروض',
     admin_tab_settings: '⚙️ إعدادات البوابة',
+    admin_tab_website: '🌐 زيارة الموقع',
     admin_refresh: '🔄 Refresh Feed',
     
     // Admin Overview
@@ -461,6 +462,7 @@ export const translations = {
     admin_tab_clients: '👥 Clients Base',
     admin_tab_quotations: '📝 Quotation Builder',
     admin_tab_settings: '⚙️ Portal Settings',
+    admin_tab_website: '🌐 Visit Website',
     admin_refresh: '🔄 Refresh Feed',
 
     // Admin Overview
