@@ -287,6 +287,10 @@ function initFormHandler() {
 
   // Check active session on load to lock/unlock contact form
   async function checkContactFormAuth() {
+    if (!supabase) {
+      console.warn('Supabase is not configured. Bypassing form locking.');
+      return;
+    }
     try {
       const { data: { session } } = await supabase.auth.getSession();
       
@@ -352,6 +356,14 @@ function initFormHandler() {
     feedback.style.display = 'block';
     feedback.style.color = 'var(--white)';
     feedback.textContent = 'جاري إرسال طلبك إلى المكتب الهندسي وتسجيله...';
+
+    if (!supabase) {
+      feedback.style.color = '#ff6b6b';
+      feedback.textContent = 'بوابة الاتصال غير مهيأة حالياً. يرجى تهيئة متغيرات البيئة لـ Supabase في Vercel.';
+      submitBtn.innerHTML = `فشل الإرسال`;
+      submitBtn.disabled = false;
+      return;
+    }
     
     try {
       const { data: { session } } = await supabase.auth.getSession();
@@ -701,6 +713,11 @@ async function initHeaderUserMenu() {
   const logoutBtn = document.getElementById('header-btn-logout');
 
   if (!trigger) return;
+
+  if (!supabase) {
+    console.warn('Supabase is not configured. User menu dropdown disabled.');
+    return;
+  }
 
   try {
     const { data: { session }, error } = await supabase.auth.getSession();
