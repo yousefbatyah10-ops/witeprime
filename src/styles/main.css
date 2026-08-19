@@ -2788,6 +2788,10 @@ html[dir="ltr"] .mobile-menu-close {
   box-sizing: border-box;
 }
 
+.service-item.active-tap .mobile-service-details {
+  max-height: 450px !important;
+}
+
 .mobile-service-desc {
   font-family: var(--font-editorial);
   font-size: 0.95rem;

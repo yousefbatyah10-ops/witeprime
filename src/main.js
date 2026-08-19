@@ -196,8 +196,6 @@ function initServicesHover() {
       serviceItems.forEach(otherItem => {
         if (otherItem !== item) {
           otherItem.classList.remove('active-tap');
-          const details = otherItem.querySelector('.mobile-service-details');
-          if (details) details.style.maxHeight = '0px';
         }
       });
 
@@ -220,12 +218,6 @@ function initServicesHover() {
           <img src="${imgUrl}" class="mobile-service-img" alt="${desc}">
         `;
         item.appendChild(details);
-      }
-
-      if (item.classList.contains('active-tap')) {
-        details.style.maxHeight = `${details.scrollHeight + 50}px`;
-      } else {
-        details.style.maxHeight = '0px';
       }
     });
   });
