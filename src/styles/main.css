@@ -2496,6 +2496,14 @@ html[dir="ltr"] .mobile-menu-close {
     display: none !important;
   }
 
+  .site-header {
+    background-color: transparent !important;
+  }
+  
+  .site-header.scrolled {
+    background-color: #2F2F28 !important;
+  }
+
   .site-header .swiss-grid {
     display: flex !important;
     flex-direction: row !important;
@@ -2536,6 +2544,39 @@ html[dir="ltr"] .mobile-menu-close {
     padding: 0 1.25rem !important;
   }
 
+  /* Specific design system adjustments for Principles (Standards) Section */
+  .principles-typography-grid {
+    gap: 1.25rem !important;
+  }
+
+  .principle-item {
+    background-color: rgba(178, 144, 88, 0.03) !important;
+    border: 1px solid rgba(178, 144, 88, 0.1) !important;
+    padding: 1.5rem !important;
+    box-sizing: border-box !important;
+    transform: none !important;
+  }
+
+  .principle-item h3 {
+    font-size: 1.4rem !important;
+    margin-bottom: 0.75rem !important;
+    color: var(--accent) !important;
+    align-self: flex-start !important;
+  }
+
+  .principle-arabic {
+    font-size: 1rem !important;
+    color: var(--gray-mid) !important;
+    line-height: 1.5 !important;
+    margin-top: 0 !important;
+  }
+
+  .principle-num {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.25rem !important;
+    opacity: 0.7 !important;
+  }
+
   .hero-asymmetric-layout {
     display: flex !important;
     flex-direction: column !important;
@@ -2550,6 +2591,17 @@ html[dir="ltr"] .mobile-menu-close {
   .hero-text-block {
     width: 100% !important;
     order: 1 !important;
+  }
+
+  /* Floating keyframe animations for the mobile model layers */
+  #iso-layer-floor-1 {
+    animation: floatLayer1 6s ease-in-out infinite !important;
+  }
+  #iso-layer-floor-2 {
+    animation: floatLayer2 6s ease-in-out infinite 0.5s !important;
+  }
+  #iso-layer-roof {
+    animation: floatRoof 6s ease-in-out infinite 1s !important;
   }
 
   .section-title {
@@ -2608,6 +2660,25 @@ html[dir="ltr"] .mobile-menu-close {
   .hud-anchor {
     display: none !important;
   }
+}
+
+/* Infinitely smooth GPU float animations for Hero model on mobile */
+@keyframes floatLayer1 {
+  0% { transform: translateY(25px); }
+  50% { transform: translateY(20px); }
+  100% { transform: translateY(25px); }
+}
+
+@keyframes floatLayer2 {
+  0% { transform: translateY(60px); }
+  50% { transform: translateY(53px); }
+  100% { transform: translateY(60px); }
+}
+
+@keyframes floatRoof {
+  0% { transform: translateY(95px); }
+  50% { transform: translateY(85px); }
+  100% { transform: translateY(95px); }
 }
 
 /* Mobile accordion details style */

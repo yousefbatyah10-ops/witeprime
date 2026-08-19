@@ -210,11 +210,10 @@ function initServicesHover() {
         
         const imgKey = item.getAttribute('data-image');
         const desc = SERVICE_COORDS[imgKey] || '';
-        let imgFilename = '';
-        if (imgKey === 'general') imgFilename = 'abstract_travertine.jpg';
-        else if (imgKey === 'construction') imgFilename = 'structural_steel.jpg';
-        else imgFilename = `service_${imgKey}.jpg`;
-        const imgUrl = `/src/assets/${imgFilename}`;
+        
+        // Retrieve compiled and hashed asset src directly from the desktop DOM elements
+        const desktopImgEl = document.querySelector(`.preview-img-holder[data-img="${imgKey}"] img`);
+        const imgUrl = desktopImgEl ? desktopImgEl.getAttribute('src') : '';
 
         details.innerHTML = `
           <p class="mobile-service-desc">${desc}</p>
