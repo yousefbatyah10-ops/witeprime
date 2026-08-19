@@ -2492,6 +2492,17 @@ html[dir="ltr"] .mobile-menu-close {
 }
 
 @media (max-width: 768px) {
+  html, body {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+
+  h1, h2, h3, h4, h5, h6, span, p, a {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
   .site-nav {
     display: none !important;
   }
@@ -2533,6 +2544,7 @@ html[dir="ltr"] .mobile-menu-close {
     margin-left: auto !important;
   }
 
+  /* Strict single column layout collapses */
   .about-grid, 
   .swiss-grid,
   .principles-typography-grid,
@@ -2542,6 +2554,8 @@ html[dir="ltr"] .mobile-menu-close {
     flex-direction: column !important;
     gap: 3.5rem !important;
     padding: 0 1.25rem !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
   }
 
   /* Specific design system adjustments for Principles (Standards) Section */
@@ -2577,20 +2591,63 @@ html[dir="ltr"] .mobile-menu-close {
     opacity: 0.7 !important;
   }
 
+  /* Hero Asymmetric Layout Reset */
   .hero-asymmetric-layout {
     display: flex !important;
     flex-direction: column !important;
-    gap: 3.5rem !important;
+    gap: 2rem !important;
+    width: 100% !important;
   }
   
   .hero-exhibit-block {
     order: -1 !important;
     width: 100% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* Scale down the 3D isometric graphic on mobile */
+  .hero-exhibit-frame {
+    height: 25vh !important;
+    min-height: 180px !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+
+  .hero-exhibit-frame svg {
+    transform: scale(0.7) !important;
+    transform-origin: center center !important;
   }
   
   .hero-text-block {
     width: 100% !important;
     order: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .hero-title-wrapper h1 {
+    font-size: clamp(1.8rem, 8vw, 2.6rem) !important;
+    line-height: 1.3 !important;
+    text-align: center !important;
+  }
+
+  .hero-title-wrapper p {
+    text-align: center !important;
+    font-size: 0.9rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .hero-cta-wrapper {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    margin-top: 1rem !important;
   }
 
   /* Floating keyframe animations for the mobile model layers */
@@ -2604,19 +2661,53 @@ html[dir="ltr"] .mobile-menu-close {
     animation: floatRoof 6s ease-in-out infinite 1s !important;
   }
 
+  /* Services Grid & Accordion Layout Overhaul */
+  .services-list-wrapper {
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .editorial-services-list {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+  }
+
+  .service-item {
+    height: auto !important;
+    min-height: 110px !important;
+    flex-wrap: wrap !important;
+    padding: 1.25rem 0.5rem !important;
+    box-sizing: border-box !important;
+  }
+
+  .service-title-wrap {
+    width: 65% !important;
+    flex-grow: 1 !important;
+  }
+
+  .service-meta-left {
+    width: 30% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+  }
+
+  .services-header .section-title {
+    font-size: clamp(1.4rem, 6.2vw, 2.2rem) !important;
+    line-height: 1.3 !important;
+  }
+
   .section-title {
-    font-size: clamp(2rem, 7vw, 2.8rem) !important;
-    line-height: 1.2 !important;
+    font-size: clamp(1.8rem, 6.5vw, 2.4rem) !important;
+    line-height: 1.25 !important;
   }
   
   .editorial-heading-huge {
     font-size: clamp(1.8rem, 6.5vw, 2.5rem) !important;
     line-height: 1.2 !important;
-  }
-
-  .hero-title-wrapper h1 {
-    font-size: clamp(2.2rem, 8.5vw, 3.2rem) !important;
-    line-height: 1.25 !important;
   }
 
   .principles-typography-grid:hover .principle-item {
@@ -2631,11 +2722,12 @@ html[dir="ltr"] .mobile-menu-close {
     filter: none !important;
   }
 
+  /* Critical padding-bottom to clear mobile browser bottom navigation bars */
   .hero-editorial-landing {
     justify-content: flex-start !important;
-    gap: 2rem !important;
-    padding-top: 130px !important;
-    padding-bottom: 3rem !important;
+    gap: 1.5rem !important;
+    padding-top: 110px !important;
+    padding-bottom: 140px !important; /* Generous clear room */
   }
   
   .approach-headline {
@@ -2660,6 +2752,11 @@ html[dir="ltr"] .mobile-menu-close {
   .hud-anchor {
     display: none !important;
   }
+}
+
+/* Ensure the WhatsApp button floats on top of all interactive layers */
+.whatsapp-float {
+  z-index: 999999 !important;
 }
 
 /* Infinitely smooth GPU float animations for Hero model on mobile */
