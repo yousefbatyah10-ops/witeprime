@@ -2750,8 +2750,16 @@ html[dir="ltr"] .mobile-menu-close {
   .why-us-section,
   .faq-section,
   .foundry-section {
-    padding-top: var(--spacing-xl) !important;
-    padding-bottom: var(--spacing-xl) !important;
+    padding-top: 3.5rem !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .spacer-lg {
+    height: 1.5rem !important;
+  }
+  
+  .spacer-xl {
+    height: 2.5rem !important;
   }
 
   #scroll-path-canvas {
