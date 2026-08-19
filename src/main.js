@@ -22,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initFormHandler();
   initFAQ();
   initHeaderUserMenu();
+  initMobileMenu();
   
   // Wait for assets to render before calculating anchor positions
   window.addEventListener('load', () => {
@@ -169,11 +170,12 @@ function initServicesHover() {
   if (!serviceItems.length) return;
 
   serviceItems.forEach(item => {
+    // Desktop Hover
     item.addEventListener('mouseenter', () => {
+      if (window.innerWidth <= 768) return;
       const imgKey = item.getAttribute('data-image');
       if (!imgKey) return;
       
-      // Toggle active image preview holder
       previewHolders.forEach(holder => {
         if (holder.getAttribute('data-img') === imgKey) {
           holder.classList.add('active');
@@ -182,9 +184,50 @@ function initServicesHover() {
         }
       });
 
-      // Update filename metadata inside frame
       if (filenameLabel) filenameLabel.textContent = `material_spec: ${SERVICE_FILENAMES[imgKey]}`;
       if (coordsLabel) coordsLabel.textContent = SERVICE_COORDS[imgKey];
+    });
+
+    // Mobile Click/Tap Accordion
+    item.addEventListener('click', () => {
+      if (window.innerWidth > 768) return;
+
+      // Collapse other items
+      serviceItems.forEach(otherItem => {
+        if (otherItem !== item) {
+          otherItem.classList.remove('active-tap');
+          const details = otherItem.querySelector('.mobile-service-details');
+          if (details) details.style.maxHeight = '0px';
+        }
+      });
+
+      item.classList.toggle('active-tap');
+      let details = item.querySelector('.mobile-service-details');
+
+      if (!details) {
+        details = document.createElement('div');
+        details.className = 'mobile-service-details';
+        
+        const imgKey = item.getAttribute('data-image');
+        const desc = SERVICE_COORDS[imgKey] || '';
+        let imgFilename = '';
+        if (imgKey === 'general') imgFilename = 'abstract_travertine.jpg';
+        else if (imgKey === 'construction') imgFilename = 'structural_steel.jpg';
+        else imgFilename = `service_${imgKey}.jpg`;
+        const imgUrl = `/src/assets/${imgFilename}`;
+
+        details.innerHTML = `
+          <p class="mobile-service-desc">${desc}</p>
+          <img src="${imgUrl}" class="mobile-service-img" alt="${desc}">
+        `;
+        item.appendChild(details);
+      }
+
+      if (item.classList.contains('active-tap')) {
+        details.style.maxHeight = `${details.scrollHeight + 50}px`;
+      } else {
+        details.style.maxHeight = '0px';
+      }
     });
   });
 }
@@ -453,10 +496,15 @@ function initFAQ() {
 
 function initHeroReveal() {
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth <= 768;
   
-  if (isReduced) {
+  if (isMobile || isReduced) {
     gsap.set(".hero-title-wrapper", { opacity: 1 });
     gsap.set([".stagger-eyebrow", ".stagger-title", ".stagger-subtitle"], { translateY: "0%" });
+    gsap.set(".hero-exhibit-block", { opacity: 1, y: 0 });
+    gsap.set("#iso-layer-floor-1", { y: 25 });
+    gsap.set("#iso-layer-floor-2", { y: 60 });
+    gsap.set("#iso-layer-roof", { y: 95 });
     return;
   }
 
@@ -767,5 +815,45 @@ async function initHeaderUserMenu() {
   } catch (err) {
     console.error('Header session initialization error:', err);
   }
+}
+
+/**
+ * 12. Premium Mobile Hamburger Overlay Navigation
+ */
+function initMobileMenu() {
+  const menuTrigger = document.getElementById('mobile-menu-trigger');
+  const menuClose = document.getElementById('mobile-menu-close');
+  const menuOverlay = document.getElementById('mobile-menu-overlay');
+  const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+  if (!menuTrigger || !menuOverlay) return;
+
+  function openMenu() {
+    menuTrigger.classList.add('active');
+    menuOverlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeMenu() {
+    menuTrigger.classList.remove('active');
+    menuOverlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  menuTrigger.addEventListener('click', () => {
+    if (menuOverlay.classList.contains('active')) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  if (menuClose) {
+    menuClose.addEventListener('click', closeMenu);
+  }
+
+  mobileLinks.forEach(link => {
+    link.addEventListener('click', closeMenu);
+  });
 }
 

@@ -43,12 +43,20 @@
 
   <!-- Minimal Header / Navigation -->
   <header id="main-header" class="site-header">
-    <div class="swiss-grid">
+    <div class="swiss-grid" style="align-items: center; width: 100%;">
       <div class="col-span-4 header-logo-area">
         <a href="#prologue" class="brand-logo" id="nav-logo">
           <img src="/src/assets/logo_wp.png" alt="WHITE PRIME" class="logo-image">
         </a>
       </div>
+      
+      <!-- Mobile Hamburger Button -->
+      <button class="mobile-menu-trigger" id="mobile-menu-trigger" aria-label="Open Navigation Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+      
       <nav class="col-span-8 site-nav" id="main-navigation">
         <ul class="nav-links">
           <li>
@@ -771,6 +779,29 @@
       </div>
     </div>
   </footer>
+
+  <!-- Full-screen Mobile Menu Overlay -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay">
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close Menu">✕</button>
+    <div class="mobile-menu-nav">
+      <a href="#about" class="mobile-nav-link" data-i18n="nav_about">من نحن</a>
+      <a href="#manifesto" class="mobile-nav-link" data-i18n="nav_manifesto">البيان</a>
+      <a href="#services" class="mobile-nav-link" data-i18n="nav_services">خدماتنا</a>
+      <a href="#approach" class="mobile-nav-link" data-i18n="nav_approach">منهجيتنا</a>
+      <a href="#faq" class="mobile-nav-link" data-i18n="nav_faq">الأسئلة الشائعة</a>
+      <a href="#foundry" class="mobile-nav-link" data-i18n="nav_contact">تواصل معنا</a>
+      
+      <div class="mobile-menu-divider"></div>
+      
+      <a href="/login.html" class="mobile-nav-link mobile-portal-link" data-i18n="nav_portal">
+        بوابة العملاء
+      </a>
+      
+      <div class="mobile-menu-lang-wrapper">
+        <button class="lang-toggle-btn lang-toggle-mobile" id="mobile-lang-toggle">EN</button>
+      </div>
+    </div>
+  </div>
 
   <!-- WhatsApp Floating Button -->
   <a href="https://wa.me/966114059000" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب" style="position: fixed !important; bottom: 30px !important; left: 30px !important; z-index: 9999 !important;">
