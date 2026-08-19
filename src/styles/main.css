@@ -2845,9 +2845,9 @@ body.preloader-active {
   height: 65px !important;
   width: auto !important;
   object-fit: contain !important;
-  opacity: 0 !important;
-  transform: translateY(20px) !important;
-  animation: fade-in-up-logo 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards !important;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fade-in-up-logo 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .preloader-bar-container {
@@ -2879,23 +2879,23 @@ html[dir="ltr"] .preloader-bar {
   font-family: var(--font-editorial) !important;
   font-size: 0.9rem !important;
   color: var(--accent) !important;
-  opacity: 0 !important;
-  transform: translateY(10px) !important;
-  animation: fade-in-up-sub 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards !important;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fade-in-up-sub 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
   margin: 0 !important;
 }
 
 @keyframes fade-in-up-logo {
   to {
-    opacity: 1 !important;
-    transform: translateY(0) !important;
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
 @keyframes fade-in-up-sub {
   to {
-    opacity: 0.85 !important;
-    transform: translateY(0) !important;
+    opacity: 0.85;
+    transform: translateY(0);
   }
 }
 
