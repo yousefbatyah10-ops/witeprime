@@ -495,15 +495,10 @@ function initFAQ() {
 
 function initHeroReveal() {
   const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isMobile = window.innerWidth <= 768;
   
-  if (isMobile || isReduced) {
+  if (isReduced) {
     gsap.set(".hero-title-wrapper", { opacity: 1 });
     gsap.set([".stagger-eyebrow", ".stagger-title", ".stagger-subtitle"], { translateY: "0%" });
-    gsap.set(".hero-exhibit-block", { opacity: 1, y: 0 });
-    gsap.set("#iso-layer-floor-1", { y: 25 });
-    gsap.set("#iso-layer-floor-2", { y: 60 });
-    gsap.set("#iso-layer-roof", { y: 95 });
     return;
   }
 

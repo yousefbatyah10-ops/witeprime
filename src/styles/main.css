@@ -2607,16 +2607,24 @@ html[dir="ltr"] .mobile-menu-close {
     align-items: center !important;
   }
 
-  /* Scale down the 3D isometric graphic on mobile */
+  /* Upscale and center the 3D isometric graphic on mobile */
   .hero-exhibit-frame {
-    height: 25vh !important;
-    min-height: 180px !important;
-    max-width: 280px !important;
+    width: 85vw !important;
+    max-width: 360px !important;
+    height: 35vh !important;
+    min-height: 240px !important;
     margin: 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
 
   .hero-exhibit-frame svg {
-    transform: scale(0.7) !important;
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+    margin: 0 auto !important;
+    transform: scale(1.1) !important;
     transform-origin: center center !important;
   }
   
@@ -2648,17 +2656,6 @@ html[dir="ltr"] .mobile-menu-close {
     justify-content: center !important;
     width: 100% !important;
     margin-top: 1rem !important;
-  }
-
-  /* Floating keyframe animations for the mobile model layers */
-  #iso-layer-floor-1 {
-    animation: floatLayer1 6s ease-in-out infinite !important;
-  }
-  #iso-layer-floor-2 {
-    animation: floatLayer2 6s ease-in-out infinite 0.5s !important;
-  }
-  #iso-layer-roof {
-    animation: floatRoof 6s ease-in-out infinite 1s !important;
   }
 
   /* Services Grid & Accordion Layout Overhaul */
@@ -2759,23 +2756,11 @@ html[dir="ltr"] .mobile-menu-close {
   z-index: 999999 !important;
 }
 
-/* Infinitely smooth GPU float animations for Hero model on mobile */
-@keyframes floatLayer1 {
-  0% { transform: translateY(25px); }
-  50% { transform: translateY(20px); }
-  100% { transform: translateY(25px); }
-}
-
-@keyframes floatLayer2 {
-  0% { transform: translateY(60px); }
-  50% { transform: translateY(53px); }
-  100% { transform: translateY(60px); }
-}
-
-@keyframes floatRoof {
-  0% { transform: translateY(95px); }
-  50% { transform: translateY(85px); }
-  100% { transform: translateY(95px); }
+/* Global hardware acceleration for isometric structural model layers */
+#iso-layer-floor-1,
+#iso-layer-floor-2,
+#iso-layer-roof {
+  will-change: transform !important;
 }
 
 /* Mobile accordion details style */
