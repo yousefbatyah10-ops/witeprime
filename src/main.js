@@ -10,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  initPreloader();
   initTranslations();
   initCustomCursor();
   initThemeObserver();
@@ -30,6 +31,40 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', initScrollPath);
   });
 });
+
+/**
+ * 0. Preloader Screen setup
+ */
+function initPreloader() {
+  const preloader = document.getElementById('preloader');
+  const bar = document.querySelector('.preloader-bar');
+  if (!preloader || !bar) return;
+
+  // Immediately animate the progress bar to 100% on start
+  setTimeout(() => {
+    bar.style.width = '100%';
+  }, 100);
+
+  // Once the page assets have fully loaded
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      preloader.classList.add('loaded');
+      
+      // Allow scroll and active custom cursors after preloader transitions out
+      setTimeout(() => {
+        document.body.classList.remove('preloader-active');
+      }, 800);
+    }, 1600); // Stagger to allow a luxurious progress transition feel
+  });
+
+  // Safe fallback to ensure the site is accessible even if assets hang
+  setTimeout(() => {
+    if (!preloader.classList.contains('loaded')) {
+      preloader.classList.add('loaded');
+      document.body.classList.remove('preloader-active');
+    }
+  }, 5000);
+}
 
 /**
  * 1. Custom Cursor setup

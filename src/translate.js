@@ -22,6 +22,7 @@ export const translations = {
     hero_subtitle: 'صياغة المنشآت بلغة المواد الحية وقوانين الهندسة الفاخرة.',
     hero_cta: 'ابدأ مشروعك',
     hero_scroll: 'تصفح لتكتشف',
+    preloader_subtitle: 'رؤية هندسية. تنفيذ دقيق.',
 
     // About Section
     about_eyebrow: 'من نحن',
@@ -296,6 +297,7 @@ export const translations = {
     hero_subtitle: 'Forging structures through living materials and luxury engineering.',
     hero_cta: 'Start Your Project',
     hero_scroll: 'Scroll to Discover',
+    preloader_subtitle: 'Engineering Vision. Precise Execution.',
 
     // About Section
     about_eyebrow: 'About Us',
