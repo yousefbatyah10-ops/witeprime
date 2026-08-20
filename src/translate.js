@@ -34,7 +34,7 @@ export const translations = {
     about_p3: 'نحن هنا لنرتقي بمفهوم التنفيذ، ونحوّل المخططات الأكثر تعقيداً إلى واقع ملموس يتحدى الزمن ويفوق تطلعات عملائنا.',
     value_1_num: '01.',
     value_1_title: 'الدقة المطلقة',
-    value_1_desc: 'مطابقة التنفيذ مع المخططات بنسبة خطأ صفرية وفق المعايير العالمية.',
+    value_1_desc: 'نطبق إجراءات دقيقة لمراقبة الجودة والتحقق من مطابقة التنفيذ للمخططات والمواصفات المعتمدة.',
     value_2_num: '02.',
     value_2_title: 'الصلابة البنيوية',
     value_2_desc: 'تشييد هياكل خرسانية وفولاذية مكشوفة تتسم بالقوة والأناقة المعمارية.',
@@ -45,7 +45,7 @@ export const translations = {
     manifesto_title_2: 'إلى واقع',
     manifesto_title_3: 'يُبنى.',
     manifesto_sub: 'صياغة المنشآت بلغة المواد الحية وقوانين الهندسة',
-    manifesto_p1: '<strong>وايت برايم للمقاولات العامة</strong><br>شريكك الموثوق في تنفيذ المشاريع الكبرى والمعقدة. نؤمن بأن جودة المشروع تبدأ من الطريقة المتبعة في التخطيط والتحضير، قبل أن تظهر في النتيجة النهائية.',
+    manifesto_p1: '<strong>وايت برايم للمقاولات العامة</strong><br>شريكك الموثوق في تنفيذ مشاريع بمختلف النطاقات والمتطلبات الفنية. نؤمن بأن جودة المشروع تبدأ من الطريقة المتبعة في التخطيط والتحضير، قبل أن تظهر في النتيجة النهائية.',
     manifesto_p2: 'نعمل على تنفيذ المشاريع بكفاءة ودقة متناهية، من أعمال صب الخرسانات الظاهرة وهياكل الصلب المكشوفة، إلى التسليم المتكامل. نهتم بتطويع المساحات وتلبية متطلبات التصاميم الأكثر تعقيداً.',
 
     // Services Section
@@ -86,11 +86,11 @@ export const translations = {
     step_5_desc: 'استكمال التشطيبات النهائية ومراجعة المطابقات مع جهات الإشراف تمهيداً للتسليم المعتمد للعميل.',
 
     // Why Us Section
-    why_us_subtitle: 'المعايير المعتمدة',
-    why_us_title_1: 'الدقة ليست',
-    why_us_title_2: 'تفصيلاً إضافياً.',
-    why_us_title_3: 'إنها معيار العمل.',
-    why_us_desc: 'في وايت برايم، نلتزم بتطوير مخرجات البناء وفق ضوابط هندسية صارمة لا تقبل المساومة.',
+    why_us_subtitle: 'لماذا وايت برايم؟',
+    why_us_title_1: 'شريك تنفيذ',
+    why_us_title_2: 'يمكنك',
+    why_us_title_3: 'الاعتماد عليه.',
+    why_us_desc: 'نؤمن أن نجاح المشروع لا يعتمد على التنفيذ وحده، بل على وضوح التخطيط، سرعة الاستجابة، إدارة التفاصيل، الالتزام بالمواصفات، والتواصل المستمر مع العميل طوال دورة المشروع.',
     why_us_p1_title: 'الجودة',
     why_us_p1_desc: 'تنفيذ متين يضمن استدامة المبنى لجيل بعد جيل.',
     why_us_p2_title: 'الدقة',
@@ -108,7 +108,7 @@ export const translations = {
     faq_q2: 'كيف تضمنون جودة صب الخرسانة الظاهرة (Fair-faced Concrete)؟',
     faq_a2: 'نعتمد على خلاطات خرسانية مخصصة، ونستخدم قوالب خشبية مستوردة ومعالجة بدقة عالية، مع تطبيق أنظمة تدعيم صارمة لمنع أي انحناء أو عيوب بصرية، بالإضافة إلى الإشراف الهندسي المباشر أثناء عمليات الصب والفك.',
     faq_q3: 'هل تقدم شركة وايت برايم خدمات التصميم المعماري أم التنفيذ فقط؟',
-    faq_a3: 'تركز وايت برايم بشكل أساسي على المقاولات والتنفيذ الهندسي الفاخر. نحن نعمل بالتعاون والتنسيق الكامل مع كبرى المكاتب الاستشارية والمصممين المعماريين لتحويل المخططات والرسومات المعمارية إلى واقع ملموس بدقة هندسية مطلقة.',
+    faq_a3: 'تركز وايت برايم بشكل أساسي على المقاولات والتنفيذ الهندسي الفاخر. نحن نعمل بتكامل مع المكاتب الاستشارية والجهات ذات العلاقة لضمان انسيابية التنفيذ، وتحويل المخططات والرسومات المعمارية إلى واقع ملموس بدقة هندسية مطلقة.',
     faq_q4: 'ما هي منهجية وايت برايم في إدارة وتنسيق جداول المشاريع؟',
     faq_a4: 'نتبع نظام تخطيط استباقي متطور يعتمد على تتبع المسار الحرج للمشروع، ومطابقة التوريدات وتنسيق مقاولي الباطن والفرق الهندسية عبر منصة إدارة مركزية، مما يضمن الالتزام التام بالتواريخ التعاقدية دون الإخلال بجودة البناء البنيوي.',
 
@@ -309,7 +309,7 @@ export const translations = {
     about_p3: 'We are here to elevate the concept of execution, turning the most complex blueprints into a tangible reality that challenges time and exceeds our clients\' expectations.',
     value_1_num: '01.',
     value_1_title: 'Absolute Precision',
-    value_1_desc: 'Matching execution to blueprints with zero error tolerance under international standards.',
+    value_1_desc: 'Applying precise quality control procedures to verify execution compliance with approved blueprints and specifications.',
     value_2_num: '02.',
     value_2_title: 'Structural Solidity',
     value_2_desc: 'Constructing exposed concrete and steel frameworks that define strength and architectural elegance.',
@@ -320,7 +320,7 @@ export const translations = {
     manifesto_title_2: 'Into Built',
     manifesto_title_3: 'Reality.',
     manifesto_sub: 'Forging structures through living materials and engineering rules',
-    manifesto_p1: '<strong>White Prime General Contracting</strong><br>Your trusted partner in executing large and complex projects. We believe that project quality begins in the way we plan and prepare, before it shows in the final result.',
+    manifesto_p1: '<strong>White Prime General Contracting</strong><br>Your trusted partner in executing projects across different scopes and technical requirements. We believe that project quality begins in the way we plan and prepare, before it shows in the final result.',
     manifesto_p2: 'We execute projects with efficiency and extreme precision, from exposed concrete pouring and steel structures, to turnkey delivery. We adapt spaces to satisfy the most demanding architectural layout designs.',
 
     // Services Section
@@ -361,11 +361,11 @@ export const translations = {
     step_5_desc: 'Completing final touches and auditing compliance reports with supervising bodies prior to formal client handover.',
 
     // Why Us Section
-    why_us_subtitle: 'Approved Standards',
-    why_us_title_1: 'Precision Is Not',
-    why_us_title_2: 'An Extra Detail.',
-    why_us_title_3: 'It Is The Core Standard.',
-    why_us_desc: 'At White Prime, we commit to developing construction outputs under strict, uncompromising engineering guidelines.',
+    why_us_subtitle: 'Why White Prime?',
+    why_us_title_1: 'An Execution',
+    why_us_title_2: 'Partner You Can',
+    why_us_title_3: 'Rely On.',
+    why_us_desc: 'We believe that project success does not depend on execution alone, but on clarity of planning, speed of response, detail management, compliance with specifications, and continuous communication with the client throughout the project lifecycle.',
     why_us_p1_title: 'Quality',
     why_us_p1_desc: 'Solid execution ensuring structural longevity for generations.',
     why_us_p2_title: 'Precision',
@@ -383,7 +383,7 @@ export const translations = {
     faq_q2: 'How do you guarantee the quality of fair-faced concrete pouring?',
     faq_a2: 'We rely on customized concrete mixes, use premium treated wooden formwork, apply strict shoring systems to prevent deflection, and maintain direct engineering supervision during pouring and stripping stages.',
     faq_q3: 'Does White Prime offer architectural design services or execution only?',
-    faq_a3: 'White Prime focuses primarily on general contracting and high-end engineering execution. We collaborate closely with top architectural design consultancies to turn blueprints and details into reality with absolute precision.',
+    faq_a3: 'White Prime focuses primarily on general contracting and high-end engineering execution. We work in integration with consultancy offices and related entities to ensure smooth execution, turning blueprints and architectural designs into reality with absolute precision.',
     faq_q4: 'What is White Prime\'s methodology in project scheduling?',
     faq_a4: 'We follow an advanced proactive scheduling system tracking the critical path, matching procurement, and coordinating subcontractors through a centralized management platform to ensure timeline compliance.',
 
