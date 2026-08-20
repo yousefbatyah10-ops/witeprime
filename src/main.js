@@ -595,31 +595,40 @@ function initHeroReveal() {
   });
 
   // Scroll-driven assembly timeline for the isometric structural layers & Hero fade-out
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: "#prologue",
-      start: "top top",
-      end: "+=120%", // Pin scroll duration (1.2x viewport height)
-      pin: true,     // Pin the entire Hero viewport to capture scroll focus
-      scrub: 1,      // Connect directly to scroll position for interactive control
-      anticipatePin: 1
-    }
-  })
-  // Slide layers DOWN step-by-step to stack and assemble onto the foundation
-  .to("#iso-layer-floor-1", { y: 25, ease: "power2.inOut" }, 0)
-  .to("#iso-layer-floor-2", { y: 60, ease: "power2.inOut" }, 0.15) // Staggered overlap
-  .to("#iso-layer-roof", { y: 95, ease: "power2.inOut" }, 0.3)
-  // Parallax fade-out lag using fromTo to explicitly lock opacity: 1 and y: 0 at scroll start, preventing race conditions
-  .fromTo(".hero-title-wrapper", 
-    { y: 0, opacity: 1 }, 
-    { y: -80, opacity: 0, ease: "power1.inOut" }, 
-    0.1
-  )
-  .fromTo(".site-header", 
-    { y: 0, opacity: 1 }, 
-    { y: -20, opacity: 0, ease: "power1.inOut" }, 
-    0.1
-  );
+  let mm = gsap.matchMedia();
+
+  mm.add({
+    isDesktop: "(min-width: 769px)",
+    isMobile: "(max-width: 768px)"
+  }, (context) => {
+    let { isDesktop } = context.conditions;
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: "#prologue",
+        start: "top top",
+        end: isDesktop ? "+=120%" : "+=70%", // Shorter scroll duration on mobile
+        pin: isDesktop,     // Pin ONLY on desktop!
+        scrub: isDesktop ? 1 : 0.2,      // Responsive scrub on mobile to feel light
+        anticipatePin: isDesktop ? 1 : 0
+      }
+    })
+    // Slide layers DOWN step-by-step to stack and assemble onto the foundation
+    .to("#iso-layer-floor-1", { y: 25, ease: "power2.inOut" }, 0)
+    .to("#iso-layer-floor-2", { y: 60, ease: "power2.inOut" }, 0.15) // Staggered overlap
+    .to("#iso-layer-roof", { y: 95, ease: "power2.inOut" }, 0.3)
+    // Parallax fade-out lag using fromTo to explicitly lock opacity: 1 and y: 0 at scroll start, preventing race conditions
+    .fromTo(".hero-title-wrapper", 
+      { y: 0, opacity: 1 }, 
+      { y: -80, opacity: 0, ease: "power1.inOut" }, 
+      0.1
+    )
+    .fromTo(".site-header", 
+      { y: 0, opacity: 1 }, 
+      { y: -20, opacity: 0, ease: "power1.inOut" }, 
+      0.1
+    );
+  });
 }
 
 /**

@@ -2723,14 +2723,23 @@ html[dir="ltr"] .mobile-menu-close {
   .hero-editorial-landing {
     align-items: center !important;
     text-align: center !important;
-    justify-content: flex-start !important;
+    justify-content: center !important;
     gap: 1.5rem !important;
-    padding-top: 110px !important;
-    padding-bottom: 140px !important; /* Generous clear room */
+    padding-top: 90px !important;
+    padding-bottom: 50px !important;
+    height: auto !important;
+    min-height: 100vh !important;
   }
 
   .hero-asymmetric-layout {
     align-items: center !important;
+  }
+
+  .editorial-cta-btn {
+    position: relative !important;
+    z-index: 100 !important;
+    pointer-events: auto !important;
+    cursor: pointer !important;
   }
 
   .editorial-scroll-guide {
