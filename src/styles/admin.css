@@ -1187,3 +1187,211 @@ html[dir="ltr"] .terms-box ol {
     direction: ltr !important;
   }
 }
+
+/* ==========================================================================
+   CMS Content Editor Styles
+   ========================================================================== */
+.cms-lang-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.cms-lang-tab {
+  background: transparent;
+  border: none;
+  color: var(--color-text-dim);
+  padding: 0.7rem 2rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cms-lang-tab.active {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.cms-lang-tab:hover:not(.active) {
+  background: rgba(178, 144, 88, 0.1);
+  color: var(--accent);
+}
+
+.cms-save-status {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  min-height: 1.5rem;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.cms-save-status.saving {
+  color: var(--accent);
+}
+
+.cms-save-status.saved {
+  color: #4CAF50;
+}
+
+.cms-save-status.error {
+  color: #f44336;
+}
+
+.cms-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.cms-section-group {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-card-bg);
+}
+
+.cms-section-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  text-align: right;
+}
+
+html[dir="ltr"] .cms-section-toggle {
+  text-align: left;
+}
+
+.cms-section-toggle:hover {
+  background: rgba(178, 144, 88, 0.06);
+}
+
+.cms-section-toggle.active {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.toggle-arrow {
+  font-size: 0.75rem;
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.cms-section-toggle.active .toggle-arrow {
+  transform: rotate(0deg);
+}
+
+.cms-section-toggle:not(.active) .toggle-arrow {
+  transform: rotate(-90deg);
+}
+
+html[dir="ltr"] .cms-section-toggle:not(.active) .toggle-arrow {
+  transform: rotate(90deg);
+}
+
+.cms-section-body {
+  display: none;
+  padding: 1.25rem;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.cms-section-body.active {
+  display: flex;
+}
+
+.cms-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.cms-field label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-dim);
+}
+
+.cms-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+  direction: inherit;
+}
+
+.cms-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(178, 144, 88, 0.15);
+}
+
+.cms-textarea {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.6;
+}
+
+.cms-save-bar {
+  position: sticky;
+  bottom: 0;
+  padding: 1.25rem 0;
+  background: linear-gradient(transparent, var(--color-admin-bg) 30%);
+  z-index: 10;
+}
+
+.cms-save-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cms-save-btn:hover {
+  background: #C4A06A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(178, 144, 88, 0.3);
+}
+
+.cms-save-btn:active {
+  transform: translateY(0);
+}
+
+.cms-save-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}

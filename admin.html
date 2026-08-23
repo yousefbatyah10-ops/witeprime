@@ -68,6 +68,12 @@
             </button>
           </li>
           <li>
+            <button class="menu-item" data-tab="content">
+              <span class="menu-icon">📝</span>
+              <span class="menu-text" data-i18n="admin_tab_content">📝 محرر المحتوى</span>
+            </button>
+          </li>
+          <li>
             <button class="menu-item" data-tab="settings">
               <span class="menu-icon">⚙️</span>
               <span class="menu-text" data-i18n="admin_tab_settings">⚙️ إعدادات البوابة</span>
@@ -329,6 +335,227 @@ create table quotations (
 );</pre>
               </div>
             </div>
+          </section>
+        </div>
+
+        <!-- Tab 6: CMS Content Editor Panel -->
+        <div class="tab-panel" id="panel-content">
+          <section class="admin-section">
+            <h2 class="section-title font-display">محرر محتوى الموقع</h2>
+            
+            <!-- Language Tabs -->
+            <div class="cms-lang-tabs">
+              <button class="cms-lang-tab active" data-cms-lang="ar">العربية</button>
+              <button class="cms-lang-tab" data-cms-lang="en">English</button>
+            </div>
+            
+            <!-- Save Status -->
+            <div class="cms-save-status" id="cms-save-status"></div>
+            
+            <!-- Sections Container -->
+            <div class="cms-sections" id="cms-sections">
+              
+              <!-- Hero Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle active" data-section="hero">
+                  <span>🏗️ قسم البطل (Hero)</span>
+                  <span class="toggle-arrow">▼</span>
+                </button>
+                <div class="cms-section-body active">
+                  <div class="cms-field" data-key="hero_eyebrow"><label>التعريف العلوي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="hero_title_1"><label>العنوان الرئيسي (سطر 1)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="hero_title_2"><label>العنوان الرئيسي (سطر 2)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="hero_subtitle"><label>الوصف الفرعي</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="hero_cta"><label>نص زر الإجراء</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="hero_scroll"><label>مؤشر التمرير</label><input type="text" class="cms-input" /></div>
+                </div>
+              </div>
+              
+              <!-- About Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="about">
+                  <span>🏢 قسم من نحن (About)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="about_eyebrow"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="about_title_1"><label>العنوان (سطر 1)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="about_title_2"><label>العنوان (سطر 2)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="about_subtext"><label>النص التوضيحي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="about_p1"><label>الفقرة الأولى</label><textarea class="cms-input cms-textarea" rows="4"></textarea></div>
+                  <div class="cms-field" data-key="about_p2"><label>الفقرة الثانية</label><textarea class="cms-input cms-textarea" rows="4"></textarea></div>
+                  <div class="cms-field" data-key="about_p3"><label>الفقرة الثالثة</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="value_1_title"><label>القيمة 1 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="value_1_desc"><label>القيمة 1 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="value_2_title"><label>القيمة 2 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="value_2_desc"><label>القيمة 2 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                </div>
+              </div>
+              
+              <!-- Manifesto Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="manifesto">
+                  <span>📜 قسم البيان المهني (Manifesto)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="manifesto_subtitle"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="manifesto_title_1"><label>العنوان (سطر 1)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="manifesto_title_2"><label>العنوان (سطر 2)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="manifesto_title_3"><label>العنوان (سطر 3)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="manifesto_sub"><label>الشعار</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="manifesto_p1"><label>الفقرة الأولى (يدعم HTML)</label><textarea class="cms-input cms-textarea" rows="4"></textarea></div>
+                  <div class="cms-field" data-key="manifesto_p2"><label>الفقرة الثانية</label><textarea class="cms-input cms-textarea" rows="4"></textarea></div>
+                </div>
+              </div>
+              
+              <!-- Services Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="services">
+                  <span>🔧 قسم الخدمات (Services)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="services_subtitle"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="services_title"><label>العنوان الرئيسي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_0_name"><label>خدمة 1 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_0_sub"><label>خدمة 1 — الوصف</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_1_name"><label>خدمة 2 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_1_sub"><label>خدمة 2 — الوصف</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_2_name"><label>خدمة 3 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_2_sub"><label>خدمة 3 — الوصف</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_3_name"><label>خدمة 4 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_3_sub"><label>خدمة 4 — الوصف</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_4_name"><label>خدمة 5 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_4_sub"><label>خدمة 5 — الوصف</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_5_name"><label>خدمة 6 — الاسم</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="service_5_sub"><label>خدمة 6 — الوصف</label><input type="text" class="cms-input" /></div>
+                </div>
+              </div>
+              
+              <!-- Approach Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="approach">
+                  <span>📋 قسم المنهجية (Approach)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="approach_subtitle"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="approach_title_1"><label>العنوان (سطر 1)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="approach_title_2"><label>العنوان (سطر 2)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="approach_desc"><label>الوصف</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="step_1_title"><label>المرحلة 1 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_1_subtitle"><label>المرحلة 1 — الشرح</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_1_desc"><label>المرحلة 1 — التفاصيل</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="step_2_title"><label>المرحلة 2 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_2_subtitle"><label>المرحلة 2 — الشرح</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_2_desc"><label>المرحلة 2 — التفاصيل</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="step_3_title"><label>المرحلة 3 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_3_subtitle"><label>المرحلة 3 — الشرح</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_3_desc"><label>المرحلة 3 — التفاصيل</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="step_4_title"><label>المرحلة 4 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_4_subtitle"><label>المرحلة 4 — الشرح</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_4_desc"><label>المرحلة 4 — التفاصيل</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="step_5_title"><label>المرحلة 5 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_5_subtitle"><label>المرحلة 5 — الشرح</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="step_5_desc"><label>المرحلة 5 — التفاصيل</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                </div>
+              </div>
+              
+              <!-- Why Us Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="whyus">
+                  <span>⭐ لماذا وايت برايم (Why Us)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="why_us_subtitle"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_title_1"><label>العنوان (سطر 1)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_title_2"><label>العنوان (سطر 2)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_title_3"><label>العنوان (سطر 3)</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_desc"><label>الوصف الرئيسي</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="why_us_p1_title"><label>المعيار 1 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_p1_desc"><label>المعيار 1 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="why_us_p2_title"><label>المعيار 2 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_p2_desc"><label>المعيار 2 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="why_us_p3_title"><label>المعيار 3 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_p3_desc"><label>المعيار 3 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                  <div class="cms-field" data-key="why_us_p4_title"><label>المعيار 4 — العنوان</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="why_us_p4_desc"><label>المعيار 4 — الوصف</label><textarea class="cms-input cms-textarea" rows="2"></textarea></div>
+                </div>
+              </div>
+              
+              <!-- FAQ Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="faq">
+                  <span>❓ الأسئلة الشائعة (FAQ)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="faq_subtitle"><label>العنوان الفرعي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_title"><label>العنوان الرئيسي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_q1"><label>السؤال 1</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_a1"><label>الجواب 1</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="faq_q2"><label>السؤال 2</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_a2"><label>الجواب 2</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="faq_q3"><label>السؤال 3</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_a3"><label>الجواب 3</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="faq_q4"><label>السؤال 4</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="faq_a4"><label>الجواب 4</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                </div>
+              </div>
+              
+              <!-- Contact Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="contact">
+                  <span>📞 قسم التواصل (Contact)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="contact_headline"><label>العنوان الرئيسي</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="contact_lead"><label>النص التوضيحي</label><textarea class="cms-input cms-textarea" rows="3"></textarea></div>
+                  <div class="cms-field" data-key="contact_office_address"><label>عنوان المكتب</label><input type="text" class="cms-input" /></div>
+                </div>
+              </div>
+              
+              <!-- Footer Section -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="footer">
+                  <span>📄 التذييل (Footer)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="footer_desc_detailed"><label>وصف الشركة</label><textarea class="cms-input cms-textarea" rows="4"></textarea></div>
+                  <div class="cms-field" data-key="footer_service_1"><label>خدمة 1</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="footer_service_2"><label>خدمة 2</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="footer_service_3"><label>خدمة 3</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="footer_service_4"><label>خدمة 4</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="footer_service_5"><label>خدمة 5</label><input type="text" class="cms-input" /></div>
+                  <div class="cms-field" data-key="footer_service_6"><label>خدمة 6</label><input type="text" class="cms-input" /></div>
+                </div>
+              </div>
+              
+              <!-- Preloader -->
+              <div class="cms-section-group">
+                <button class="cms-section-toggle" data-section="preloader">
+                  <span>⏳ شاشة التحميل (Preloader)</span>
+                  <span class="toggle-arrow">▶</span>
+                </button>
+                <div class="cms-section-body">
+                  <div class="cms-field" data-key="preloader_subtitle"><label>عبارة التحميل</label><input type="text" class="cms-input" /></div>
+                </div>
+              </div>
+              
+            </div>
+            
+            <!-- Save Button -->
+            <div class="cms-save-bar">
+              <button class="cms-save-btn" id="cms-save-btn">
+                <span class="cms-save-icon">💾</span>
+                <span class="cms-save-text">حفظ جميع التعديلات</span>
+              </button>
+            </div>
+            
           </section>
         </div>
 

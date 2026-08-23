@@ -591,9 +591,43 @@ export function applyLanguage(lang) {
   window.dispatchEvent(event);
 }
 
+/**
+ * Fetch CMS content overrides from Supabase and merge into translations.
+ * Falls back gracefully to local defaults if the database is unreachable.
+ */
+async function loadCMSOverrides() {
+  try {
+    // Dynamic import of supabase client to avoid circular dependencies
+    const { supabase } = await import('./lib/supabase.js');
+    
+    const { data, error } = await supabase
+      .from('site_content')
+      .select('key, lang, value');
+    
+    if (error) throw error;
+    
+    if (data && data.length > 0) {
+      data.forEach(row => {
+        if (translations[row.lang]) {
+          translations[row.lang][row.key] = row.value;
+        }
+      });
+    }
+  } catch (err) {
+    // Silently fall back to local defaults — the site still works
+    console.warn('CMS: Using local defaults (DB unreachable):', err.message || err);
+  }
+}
+
 // Initialize language settings on DOM load
-export function initTranslations() {
+export async function initTranslations() {
   const currentLang = localStorage.getItem('wp_lang') || 'ar';
+  
+  // First: apply local defaults immediately (instant render, no flicker)
+  applyLanguage(currentLang);
+  
+  // Then: fetch CMS overrides from Supabase and re-apply
+  await loadCMSOverrides();
   applyLanguage(currentLang);
 
   // Attach global click event on toggles (delegated)

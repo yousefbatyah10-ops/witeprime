@@ -66,14 +66,16 @@ document.addEventListener('DOMContentLoaded', () => {
       'submissions': 'سجل طلبات المشاريع الهندسية',
       'clients': 'قائمة حسابات الشركاء والعملاء',
       'quotations': 'منشئ عروض الأسعار والتقديرات الهندسية',
-      'settings': 'إعدادات البوابة وقاعدة البيانات'
+      'settings': 'إعدادات البوابة وقاعدة البيانات',
+      'content': 'محرر محتوى الموقع'
     },
     en: {
       'overview': 'Engineering Admin Telemetry',
       'submissions': 'Projects Requests Telemetry Logs',
       'clients': 'Partners and Clients Base Accounts',
       'quotations': 'Quotation Builder and Financial Estimates',
-      'settings': 'Portal Settings & Database Schema Configuration'
+      'settings': 'Portal Settings & Database Schema Configuration',
+      'content': 'Website Content Editor'
     }
   };
 
@@ -918,6 +920,220 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // ========================================================================
+  //  CMS CONTENT EDITOR SYSTEM
+  // ========================================================================
+  
+  let currentCmsLang = 'ar'; // Default CMS editing language
+  
+  /**
+   * Initialize the CMS Content Editor: accordion toggles, lang tabs, save button
+   */
+  function initCMSEditor() {
+    // Section Accordion Toggles
+    const sectionToggles = document.querySelectorAll('.cms-section-toggle');
+    sectionToggles.forEach(toggle => {
+      toggle.addEventListener('click', () => {
+        const body = toggle.nextElementSibling;
+        const isActive = toggle.classList.contains('active');
+        
+        // Close all sections first
+        sectionToggles.forEach(t => {
+          t.classList.remove('active');
+          t.querySelector('.toggle-arrow').textContent = '▶';
+          t.nextElementSibling.classList.remove('active');
+        });
+        
+        // Open clicked section if it was closed
+        if (!isActive) {
+          toggle.classList.add('active');
+          toggle.querySelector('.toggle-arrow').textContent = '▼';
+          body.classList.add('active');
+        }
+      });
+    });
+    
+    // Language Tab Switching
+    const langTabs = document.querySelectorAll('.cms-lang-tab');
+    langTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        langTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCmsLang = tab.getAttribute('data-cms-lang');
+        loadCMSContent();
+      });
+    });
+    
+    // Save Button
+    const saveBtn = document.getElementById('cms-save-btn');
+    if (saveBtn) {
+      saveBtn.addEventListener('click', saveCMSContent);
+    }
+  }
+  
+  /**
+   * Load CMS content from Supabase into the editor fields
+   */
+  async function loadCMSContent() {
+    const statusEl = document.getElementById('cms-save-status');
+    if (statusEl) {
+      statusEl.className = 'cms-save-status saving';
+      statusEl.textContent = '⏳ جاري تحميل المحتوى...';
+    }
+    
+    try {
+      const { data, error } = await supabase
+        .from('site_content')
+        .select('key, value')
+        .eq('lang', currentCmsLang);
+      
+      if (error) throw error;
+      
+      // Build a lookup map from database records
+      const contentMap = {};
+      if (data) {
+        data.forEach(row => {
+          contentMap[row.key] = row.value;
+        });
+      }
+      
+      // Import the local fallback translations to fill empty fields
+      const { translations } = await import('./translate.js');
+      const fallback = translations[currentCmsLang] || {};
+      
+      // Fill each CMS field with DB value or fallback
+      const fields = document.querySelectorAll('#panel-content .cms-field');
+      fields.forEach(field => {
+        const key = field.getAttribute('data-key');
+        const input = field.querySelector('.cms-input');
+        if (!key || !input) return;
+        
+        // Priority: database value > local fallback
+        input.value = contentMap[key] !== undefined ? contentMap[key] : (fallback[key] || '');
+      });
+      
+      if (statusEl) {
+        statusEl.className = 'cms-save-status saved';
+        statusEl.textContent = '✓ تم تحميل المحتوى بنجاح';
+        setTimeout(() => { statusEl.textContent = ''; }, 2000);
+      }
+    } catch (err) {
+      console.error('CMS Load Error:', err);
+      
+      // Fallback: load from local translations only
+      try {
+        const { translations } = await import('./translate.js');
+        const fallback = translations[currentCmsLang] || {};
+        
+        const fields = document.querySelectorAll('#panel-content .cms-field');
+        fields.forEach(field => {
+          const key = field.getAttribute('data-key');
+          const input = field.querySelector('.cms-input');
+          if (!key || !input) return;
+          input.value = fallback[key] || '';
+        });
+      } catch (fallbackErr) {
+        console.error('CMS Fallback Load Error:', fallbackErr);
+      }
+      
+      if (statusEl) {
+        statusEl.className = 'cms-save-status error';
+        statusEl.textContent = '⚠ تعذر الاتصال بقاعدة البيانات. يتم عرض المحتوى المحلي.';
+      }
+    }
+  }
+  
+  /**
+   * Save all CMS fields to Supabase using upsert
+   */
+  async function saveCMSContent() {
+    const saveBtn = document.getElementById('cms-save-btn');
+    const statusEl = document.getElementById('cms-save-status');
+    
+    if (saveBtn) {
+      saveBtn.disabled = true;
+      saveBtn.querySelector('.cms-save-text').textContent = '⏳ جاري الحفظ...';
+    }
+    if (statusEl) {
+      statusEl.className = 'cms-save-status saving';
+      statusEl.textContent = '⏳ جاري حفظ التعديلات...';
+    }
+    
+    try {
+      // Collect all field values
+      const records = [];
+      const fields = document.querySelectorAll('#panel-content .cms-field');
+      fields.forEach(field => {
+        const key = field.getAttribute('data-key');
+        const input = field.querySelector('.cms-input');
+        if (!key || !input) return;
+        
+        const value = input.value.trim();
+        if (value) {
+          records.push({
+            key: key,
+            lang: currentCmsLang,
+            value: value,
+            updated_at: new Date().toISOString()
+          });
+        }
+      });
+      
+      if (records.length === 0) {
+        if (statusEl) {
+          statusEl.className = 'cms-save-status error';
+          statusEl.textContent = '⚠ لا توجد بيانات للحفظ.';
+        }
+        return;
+      }
+      
+      // Upsert all records in one batch
+      const { error } = await supabase
+        .from('site_content')
+        .upsert(records, { onConflict: 'key,lang' });
+      
+      if (error) throw error;
+      
+      if (statusEl) {
+        statusEl.className = 'cms-save-status saved';
+        statusEl.textContent = `✓ تم حفظ ${records.length} حقل بنجاح!`;
+      }
+      if (saveBtn) {
+        saveBtn.querySelector('.cms-save-text').textContent = '✓ تم الحفظ!';
+        setTimeout(() => {
+          saveBtn.querySelector('.cms-save-text').textContent = 'حفظ جميع التعديلات';
+        }, 2500);
+      }
+    } catch (err) {
+      console.error('CMS Save Error:', err);
+      if (statusEl) {
+        statusEl.className = 'cms-save-status error';
+        statusEl.textContent = '❌ فشل الحفظ: ' + (err.message || 'خطأ غير معروف');
+      }
+      if (saveBtn) {
+        saveBtn.querySelector('.cms-save-text').textContent = 'حفظ جميع التعديلات';
+      }
+    } finally {
+      if (saveBtn) saveBtn.disabled = false;
+    }
+  }
+
+  // ========================================================================
+  //  INITIALIZATION: Tab switching loads CMS on first visit
+  // ========================================================================
+  
+  // Watch for content tab activation to auto-load CMS data
+  const contentMenuBtn = document.querySelector('.menu-item[data-tab="content"]');
+  if (contentMenuBtn) {
+    contentMenuBtn.addEventListener('click', () => {
+      // Load CMS data when the content tab is opened for the first time
+      loadCMSContent();
+    });
+  }
+  
+  // Initialize CMS editor UI elements
+  initCMSEditor();
 
   // Start initialization check
   checkAdminSession();
